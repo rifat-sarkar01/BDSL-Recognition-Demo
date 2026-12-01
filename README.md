@@ -11,7 +11,7 @@ webcam/video → MediaPipe landmarks → word segmenter → two GCN models side 
 
 | Milestone | State |
 |---|---|
-| M0 Inputs and setup | in progress |
+| M0 Inputs and setup | **done 2026-12-02** — gate passed with CIs (see `thesis_docs/demo/progress.md`) |
 | M1 Landmark parity and capture | not started |
 | M2 Recognition parity | not started |
 | M3 Segmenter + headless pipeline | not started |
