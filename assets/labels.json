@@ -1,0 +1,3860 @@
+{
+ "source": {
+  "label_index": "F:\\BDSL\\manifests\\phase3_v1\\label_index_v1.csv",
+  "gloss_map": "F:\\BDSL\\manifests\\phase3_v1\\gloss_map_v1.csv",
+  "generated_by": "scripts/build_assets.py"
+ },
+ "num_classes": 550,
+ "labels": [
+  {
+   "idx": 0,
+   "canonical_id": "W001",
+   "romanised": "baba_abba",
+   "bangla": "বাবা/আব্বা",
+   "english": "Father"
+  },
+  {
+   "idx": 1,
+   "canonical_id": "W002",
+   "romanised": "attio",
+   "bangla": "আত্মীয়",
+   "english": "Relatives"
+  },
+  {
+   "idx": 2,
+   "canonical_id": "W003",
+   "romanised": "bhai",
+   "bangla": "ভাই",
+   "english": "Brother"
+  },
+  {
+   "idx": 3,
+   "canonical_id": "W004",
+   "romanised": "bon",
+   "bangla": "বোন",
+   "english": "Sister"
+  },
+  {
+   "idx": 4,
+   "canonical_id": "W005",
+   "romanised": "bou",
+   "bangla": "বউ",
+   "english": "Wife"
+  },
+  {
+   "idx": 5,
+   "canonical_id": "W006",
+   "romanised": "chacha",
+   "bangla": "চাচা",
+   "english": "Paternal Uncle"
+  },
+  {
+   "idx": 6,
+   "canonical_id": "W007",
+   "romanised": "chachi",
+   "bangla": "চাচী",
+   "english": "Wife of Paternal Uncle"
+  },
+  {
+   "idx": 7,
+   "canonical_id": "W008",
+   "romanised": "dada_nana",
+   "bangla": "দাদা/নানা",
+   "english": "Grandfather/Maternal grandfather"
+  },
+  {
+   "idx": 8,
+   "canonical_id": "W009",
+   "romanised": "dadi_nani",
+   "bangla": "দাদী/নানী",
+   "english": "Grandmother/Matern al Grandmother"
+  },
+  {
+   "idx": 9,
+   "canonical_id": "W010",
+   "romanised": "daeitto",
+   "bangla": "দায়িত্ব",
+   "english": "Responsibility"
+  },
+  {
+   "idx": 10,
+   "canonical_id": "W011",
+   "romanised": "debor",
+   "bangla": "দেবর",
+   "english": "Husband’s Younger Brother (Brother-in- Law)"
+  },
+  {
+   "idx": 11,
+   "canonical_id": "W012",
+   "romanised": "dulavai",
+   "bangla": "দুলাভাই",
+   "english": "Sister’s Husband"
+  },
+  {
+   "idx": 12,
+   "canonical_id": "W013",
+   "romanised": "estree",
+   "bangla": "স্ত্রী",
+   "english": "Wife"
+  },
+  {
+   "idx": 13,
+   "canonical_id": "W014",
+   "romanised": "fufa",
+   "bangla": "ফুফা",
+   "english": "Husband of Paternal Aunt"
+  },
+  {
+   "idx": 14,
+   "canonical_id": "W015",
+   "romanised": "fufu",
+   "bangla": "ফুফু",
+   "english": "Paternal Aunt"
+  },
+  {
+   "idx": 15,
+   "canonical_id": "W016",
+   "romanised": "jamai",
+   "bangla": "জামাই",
+   "english": "Husband"
+  },
+  {
+   "idx": 16,
+   "canonical_id": "W017",
+   "romanised": "khala",
+   "bangla": "খালা",
+   "english": "Maternal Aunt"
+  },
+  {
+   "idx": 17,
+   "canonical_id": "W018",
+   "romanised": "khalu",
+   "bangla": "খালু",
+   "english": "Husband of Maternal Aunt"
+  },
+  {
+   "idx": 18,
+   "canonical_id": "W019",
+   "romanised": "konna",
+   "bangla": "কন্যা",
+   "english": "Daughter"
+  },
+  {
+   "idx": 19,
+   "canonical_id": "W020",
+   "romanised": "maa",
+   "bangla": "মা",
+   "english": "Mother"
+  },
+  {
+   "idx": 20,
+   "canonical_id": "W021",
+   "romanised": "mama",
+   "bangla": "মামা",
+   "english": "Mother’s Brother"
+  },
+  {
+   "idx": 21,
+   "canonical_id": "W022",
+   "romanised": "mami",
+   "bangla": "মামী",
+   "english": "Mother’s Brother’s Wife"
+  },
+  {
+   "idx": 22,
+   "canonical_id": "W023",
+   "romanised": "nonod",
+   "bangla": "ননদ",
+   "english": "Husband’s Sister"
+  },
+  {
+   "idx": 23,
+   "canonical_id": "W024",
+   "romanised": "poribar",
+   "bangla": "পরিবার",
+   "english": "Family"
+  },
+  {
+   "idx": 24,
+   "canonical_id": "W025",
+   "romanised": "putro",
+   "bangla": "পুত্র",
+   "english": "Son"
+  },
+  {
+   "idx": 25,
+   "canonical_id": "W026",
+   "romanised": "shashuri",
+   "bangla": "শাশুড়ি",
+   "english": "Mother-in-Law"
+  },
+  {
+   "idx": 26,
+   "canonical_id": "W027",
+   "romanised": "shoshur",
+   "bangla": "শ্বশুর",
+   "english": "Father-in-Law"
+  },
+  {
+   "idx": 27,
+   "canonical_id": "W028",
+   "romanised": "sotin",
+   "bangla": "সতীন",
+   "english": "Women who have the same husband"
+  },
+  {
+   "idx": 28,
+   "canonical_id": "W029",
+   "romanised": "vabi",
+   "bangla": "ভাবী",
+   "english": "Brother’s Wife"
+  },
+  {
+   "idx": 29,
+   "canonical_id": "W030",
+   "romanised": "vagne",
+   "bangla": "ভাগ্নে",
+   "english": "Nephew (related to sister)"
+  },
+  {
+   "idx": 30,
+   "canonical_id": "W031",
+   "romanised": "vagni",
+   "bangla": "ভাগ্নি",
+   "english": "Niece (related to sister)"
+  },
+  {
+   "idx": 31,
+   "canonical_id": "W032",
+   "romanised": "vaira",
+   "bangla": "ভায়রা",
+   "english": "Wife’s Sister’s Husband"
+  },
+  {
+   "idx": 32,
+   "canonical_id": "W033",
+   "romanised": "valo",
+   "bangla": "ভালো",
+   "english": "Good"
+  },
+  {
+   "idx": 33,
+   "canonical_id": "W034",
+   "romanised": "vaste",
+   "bangla": "ভাস্তে",
+   "english": "Nephew (related to brother)"
+  },
+  {
+   "idx": 34,
+   "canonical_id": "W035",
+   "romanised": "vasti",
+   "bangla": "ভাস্তি",
+   "english": "Niece (related to brother)"
+  },
+  {
+   "idx": 35,
+   "canonical_id": "W036",
+   "romanised": "vasur",
+   "bangla": "ভাসুর",
+   "english": "Husband’s Elder Brother (Brother-in- Law)"
+  },
+  {
+   "idx": 36,
+   "canonical_id": "W037",
+   "romanised": "aam",
+   "bangla": "আম",
+   "english": "Mango"
+  },
+  {
+   "idx": 37,
+   "canonical_id": "W038",
+   "romanised": "alu",
+   "bangla": "আলু",
+   "english": "Potato"
+  },
+  {
+   "idx": 38,
+   "canonical_id": "W039",
+   "romanised": "anaros",
+   "bangla": "আনারস",
+   "english": "Pineapple"
+  },
+  {
+   "idx": 39,
+   "canonical_id": "W040",
+   "romanised": "angur",
+   "bangla": "আঙ্গুর",
+   "english": "Grape"
+  },
+  {
+   "idx": 40,
+   "canonical_id": "W041",
+   "romanised": "aaple",
+   "bangla": "আপেল",
+   "english": "Apple"
+  },
+  {
+   "idx": 41,
+   "canonical_id": "W042",
+   "romanised": "biscuts",
+   "bangla": "বিস্কুট",
+   "english": "Biscuit"
+  },
+  {
+   "idx": 42,
+   "canonical_id": "W043",
+   "romanised": "boroi",
+   "bangla": "বরই",
+   "english": "Jujube/Chinese Date"
+  },
+  {
+   "idx": 43,
+   "canonical_id": "W044",
+   "romanised": "cake",
+   "bangla": "কেক",
+   "english": "Cake"
+  },
+  {
+   "idx": 44,
+   "canonical_id": "W045",
+   "romanised": "cha",
+   "bangla": "চা",
+   "english": "Tea"
+  },
+  {
+   "idx": 45,
+   "canonical_id": "W046",
+   "romanised": "chal",
+   "bangla": "চাল",
+   "english": "Rice"
+  },
+  {
+   "idx": 46,
+   "canonical_id": "W047",
+   "romanised": "chini",
+   "bangla": "চিনি",
+   "english": "Sugar"
+  },
+  {
+   "idx": 47,
+   "canonical_id": "W048",
+   "romanised": "chips",
+   "bangla": "চিপস",
+   "english": "Chips"
+  },
+  {
+   "idx": 48,
+   "canonical_id": "W049",
+   "romanised": "choclate",
+   "bangla": "চকলেট",
+   "english": "Chocolate"
+  },
+  {
+   "idx": 49,
+   "canonical_id": "W050",
+   "romanised": "dal",
+   "bangla": "ডাল",
+   "english": "Lentil"
+  },
+  {
+   "idx": 50,
+   "canonical_id": "W051",
+   "romanised": "dim",
+   "bangla": "ডিম",
+   "english": "Egg"
+  },
+  {
+   "idx": 51,
+   "canonical_id": "W052",
+   "romanised": "dudh",
+   "bangla": "দুধ",
+   "english": "Milk"
+  },
+  {
+   "idx": 52,
+   "canonical_id": "W053",
+   "romanised": "fidar",
+   "bangla": "ফিডার",
+   "english": "Feeder"
+  },
+  {
+   "idx": 53,
+   "canonical_id": "W054",
+   "romanised": "fol",
+   "bangla": "ফল",
+   "english": "Fruit"
+  },
+  {
+   "idx": 54,
+   "canonical_id": "W055",
+   "romanised": "foler_ros",
+   "bangla": "ফলের রস",
+   "english": "Juice"
+  },
+  {
+   "idx": 55,
+   "canonical_id": "W056",
+   "romanised": "gajor",
+   "bangla": "গাজর",
+   "english": "Carrot"
+  },
+  {
+   "idx": 56,
+   "canonical_id": "W057",
+   "romanised": "gur",
+   "bangla": "গুড়",
+   "english": "Unrefined Solid Brown Sugar"
+  },
+  {
+   "idx": 57,
+   "canonical_id": "W058",
+   "romanised": "ice_cream",
+   "bangla": "আইস ক্রিম",
+   "english": "Ice Cream"
+  },
+  {
+   "idx": 58,
+   "canonical_id": "W059",
+   "romanised": "jhal",
+   "bangla": "ঝাল",
+   "english": "Hot in Taste or Spicy"
+  },
+  {
+   "idx": 59,
+   "canonical_id": "W060",
+   "romanised": "kalojam",
+   "bangla": "কালোজাম",
+   "english": "A unique Bangladeshi Sweet"
+  },
+  {
+   "idx": 60,
+   "canonical_id": "W061",
+   "romanised": "khabar",
+   "bangla": "খাবার",
+   "english": "Food"
+  },
+  {
+   "idx": 61,
+   "canonical_id": "W062",
+   "romanised": "khejur",
+   "bangla": "খেজুর",
+   "english": "Date"
+  },
+  {
+   "idx": 62,
+   "canonical_id": "W063",
+   "romanised": "kola",
+   "bangla": "কলা",
+   "english": "Banana"
+  },
+  {
+   "idx": 63,
+   "canonical_id": "W064",
+   "romanised": "komla",
+   "bangla": "কমলা",
+   "english": "Orange"
+  },
+  {
+   "idx": 64,
+   "canonical_id": "W065",
+   "romanised": "lebu",
+   "bangla": "লেবু",
+   "english": "Lemon"
+  },
+  {
+   "idx": 65,
+   "canonical_id": "W066",
+   "romanised": "lichu",
+   "bangla": "লিচু",
+   "english": "Lichi"
+  },
+  {
+   "idx": 66,
+   "canonical_id": "W067",
+   "romanised": "lobon",
+   "bangla": "লবণ",
+   "english": "Salt"
+  },
+  {
+   "idx": 67,
+   "canonical_id": "W068",
+   "romanised": "mach",
+   "bangla": "মাছ",
+   "english": "Fish"
+  },
+  {
+   "idx": 68,
+   "canonical_id": "W069",
+   "romanised": "mangso",
+   "bangla": "মাংস",
+   "english": "Meat"
+  },
+  {
+   "idx": 69,
+   "canonical_id": "W070",
+   "romanised": "misti",
+   "bangla": "মিষ্টি",
+   "english": "Sweet Taste"
+  },
+  {
+   "idx": 70,
+   "canonical_id": "W071",
+   "romanised": "morich",
+   "bangla": "মরিচ",
+   "english": "Chilli Pepper"
+  },
+  {
+   "idx": 71,
+   "canonical_id": "W072",
+   "romanised": "paan",
+   "bangla": "পান",
+   "english": "Betel Leaf"
+  },
+  {
+   "idx": 72,
+   "canonical_id": "W073",
+   "romanised": "peyara",
+   "bangla": "পেয়ারা",
+   "english": "Guava"
+  },
+  {
+   "idx": 73,
+   "canonical_id": "W074",
+   "romanised": "polao",
+   "bangla": "পোলাও",
+   "english": "Rice cooked with oil"
+  },
+  {
+   "idx": 74,
+   "canonical_id": "W075",
+   "romanised": "ruti",
+   "bangla": "রুটি",
+   "english": "Flatbread"
+  },
+  {
+   "idx": 75,
+   "canonical_id": "W076",
+   "romanised": "sobji",
+   "bangla": "সবজি",
+   "english": "Vegetable"
+  },
+  {
+   "idx": 76,
+   "canonical_id": "W077",
+   "romanised": "supari",
+   "bangla": "সুপারি",
+   "english": "Betel Nut"
+  },
+  {
+   "idx": 77,
+   "canonical_id": "W078",
+   "romanised": "tal",
+   "bangla": "তাল",
+   "english": "Palmyra"
+  },
+  {
+   "idx": 78,
+   "canonical_id": "W079",
+   "romanised": "tetul",
+   "bangla": "তেঁতুল",
+   "english": "Tamarind"
+  },
+  {
+   "idx": 79,
+   "canonical_id": "W080",
+   "romanised": "tormuj",
+   "bangla": "তরমুজ",
+   "english": "Melon"
+  },
+  {
+   "idx": 80,
+   "canonical_id": "W081",
+   "romanised": "vaat",
+   "bangla": "ভাত",
+   "english": "Cooked Rice"
+  },
+  {
+   "idx": 81,
+   "canonical_id": "W082",
+   "romanised": "alta",
+   "bangla": "আলতা",
+   "english": "Alah or Mahavar"
+  },
+  {
+   "idx": 82,
+   "canonical_id": "W083",
+   "romanised": "angti",
+   "bangla": "আংটি",
+   "english": "Ring"
+  },
+  {
+   "idx": 83,
+   "canonical_id": "W084",
+   "romanised": "attor",
+   "bangla": "আতর",
+   "english": "A type of Perfume"
+  },
+  {
+   "idx": 84,
+   "canonical_id": "W085",
+   "romanised": "bariwala",
+   "bangla": "বাড়িওয়ালা",
+   "english": "Landlord"
+  },
+  {
+   "idx": 85,
+   "canonical_id": "W086",
+   "romanised": "belt",
+   "bangla": "বেল্ট",
+   "english": "Belt"
+  },
+  {
+   "idx": 86,
+   "canonical_id": "W087",
+   "romanised": "rogtopat",
+   "bangla": "রক্তপাত",
+   "english": "Bleed"
+  },
+  {
+   "idx": 87,
+   "canonical_id": "W088",
+   "romanised": "bluose",
+   "bangla": "ব্লাউজ",
+   "english": "Woman’s Upper Garment"
+  },
+  {
+   "idx": 88,
+   "canonical_id": "W089",
+   "romanised": "bondhu",
+   "bangla": "বন্ধু",
+   "english": "Friend"
+  },
+  {
+   "idx": 89,
+   "canonical_id": "W090",
+   "romanised": "borkha",
+   "bangla": "বোরখা",
+   "english": "A Loose Garment Covering the Entire Body"
+  },
+  {
+   "idx": 90,
+   "canonical_id": "W091",
+   "romanised": "bottam",
+   "bangla": "বোতাম",
+   "english": "Button"
+  },
+  {
+   "idx": 91,
+   "canonical_id": "W092",
+   "romanised": "tupi",
+   "bangla": "টুপি",
+   "english": "Cap"
+  },
+  {
+   "idx": 92,
+   "canonical_id": "W093",
+   "romanised": "chadar",
+   "bangla": "চাদর",
+   "english": "Shawl"
+  },
+  {
+   "idx": 93,
+   "canonical_id": "W094",
+   "romanised": "chiruni",
+   "bangla": "চিরুনি",
+   "english": "Comb"
+  },
+  {
+   "idx": 94,
+   "canonical_id": "W095",
+   "romanised": "chosma",
+   "bangla": "চশমা",
+   "english": "Spectacles"
+  },
+  {
+   "idx": 95,
+   "canonical_id": "W096",
+   "romanised": "churi",
+   "bangla": "চুড়ি",
+   "english": "Bangle"
+  },
+  {
+   "idx": 96,
+   "canonical_id": "W097",
+   "romanised": "clip",
+   "bangla": "ক্লিপ",
+   "english": "Clip"
+  },
+  {
+   "idx": 97,
+   "canonical_id": "W098",
+   "romanised": "cream",
+   "bangla": "ক্রিম",
+   "english": "Cream"
+  },
+  {
+   "idx": 98,
+   "canonical_id": "W099",
+   "romanised": "tattha",
+   "bangla": "তথ্য",
+   "english": "Data"
+  },
+  {
+   "idx": 99,
+   "canonical_id": "W100",
+   "romanised": "denadar",
+   "bangla": "দেনাদার",
+   "english": "Indebted"
+  },
+  {
+   "idx": 100,
+   "canonical_id": "W101",
+   "romanised": "dottok",
+   "bangla": "দত্তক",
+   "english": "Adopted Son/Daughter"
+  },
+  {
+   "idx": 101,
+   "canonical_id": "W102",
+   "romanised": "fita",
+   "bangla": "ফিতা",
+   "english": "Ribbon"
+  },
+  {
+   "idx": 102,
+   "canonical_id": "W103",
+   "romanised": "fotua",
+   "bangla": "ফতুয়া",
+   "english": "A type of Men’s Upper Garment"
+  },
+  {
+   "idx": 103,
+   "canonical_id": "W104",
+   "romanised": "genji",
+   "bangla": "গেঞ্জি",
+   "english": "T-shirt"
+  },
+  {
+   "idx": 104,
+   "canonical_id": "W105",
+   "romanised": "ghori",
+   "bangla": "ঘড়ি",
+   "english": "Watch"
+  },
+  {
+   "idx": 105,
+   "canonical_id": "W106",
+   "romanised": "gloves",
+   "bangla": "গ্লাভস",
+   "english": "Gloves"
+  },
+  {
+   "idx": 106,
+   "canonical_id": "W107",
+   "romanised": "golar_har",
+   "bangla": "গলার হার",
+   "english": "Necklace"
+  },
+  {
+   "idx": 107,
+   "canonical_id": "W108",
+   "romanised": "grohita",
+   "bangla": "গ্রহীতা",
+   "english": "Recipient"
+  },
+  {
+   "idx": 108,
+   "canonical_id": "W109",
+   "romanised": "guru",
+   "bangla": "গুরু",
+   "english": "A Religious Leader or Teacher"
+  },
+  {
+   "idx": 109,
+   "canonical_id": "W110",
+   "romanised": "halfpant",
+   "bangla": "হাফপ্যান্ট",
+   "english": "Halfpant"
+  },
+  {
+   "idx": 110,
+   "canonical_id": "W111",
+   "romanised": "jomoj",
+   "bangla": "যমজ",
+   "english": "Twin baby"
+  },
+  {
+   "idx": 111,
+   "canonical_id": "W112",
+   "romanised": "juta",
+   "bangla": "জুতা",
+   "english": "Shoe"
+  },
+  {
+   "idx": 112,
+   "canonical_id": "W113",
+   "romanised": "kajol",
+   "bangla": "কাজল",
+   "english": "Kohl"
+  },
+  {
+   "idx": 113,
+   "canonical_id": "W114",
+   "romanised": "kaner_dul",
+   "bangla": "কানের দুল",
+   "english": "Ear Ring"
+  },
+  {
+   "idx": 114,
+   "canonical_id": "W115",
+   "romanised": "lipistik",
+   "bangla": "লিপস্টিক",
+   "english": "Lipstick"
+  },
+  {
+   "idx": 115,
+   "canonical_id": "W116",
+   "romanised": "lungi",
+   "bangla": "লুঙ্গি",
+   "english": "A long piece of cloth worn as a loincloth"
+  },
+  {
+   "idx": 116,
+   "canonical_id": "W117",
+   "romanised": "makeup",
+   "bangla": "মেকআপ",
+   "english": "Makeup"
+  },
+  {
+   "idx": 117,
+   "canonical_id": "W118",
+   "romanised": "malik",
+   "bangla": "মালিক",
+   "english": "Owner"
+  },
+  {
+   "idx": 118,
+   "canonical_id": "W119",
+   "romanised": "mehedi",
+   "bangla": "মেহেদী",
+   "english": "Henna"
+  },
+  {
+   "idx": 119,
+   "canonical_id": "W120",
+   "romanised": "mehman",
+   "bangla": "মেহমান",
+   "english": "Guest"
+  },
+  {
+   "idx": 120,
+   "canonical_id": "W121",
+   "romanised": "moja",
+   "bangla": "মোজা",
+   "english": "Socks"
+  },
+  {
+   "idx": 121,
+   "canonical_id": "W122",
+   "romanised": "nailpolish",
+   "bangla": "নেইলপলিশ",
+   "english": "Nailpolish"
+  },
+  {
+   "idx": 122,
+   "canonical_id": "W123",
+   "romanised": "orna",
+   "bangla": "ওড়না",
+   "english": "Scarf"
+  },
+  {
+   "idx": 123,
+   "canonical_id": "W124",
+   "romanised": "ovivabok",
+   "bangla": "অভিভাবক",
+   "english": "Guardian"
+  },
+  {
+   "idx": 124,
+   "canonical_id": "W125",
+   "romanised": "paijama",
+   "bangla": "পায়জামা",
+   "english": "Loose Fitting Trouser"
+  },
+  {
+   "idx": 125,
+   "canonical_id": "W126",
+   "romanised": "panjabi",
+   "bangla": "পাঞ্জাবি",
+   "english": "A Loose Fitting Men’s Upper Garment"
+  },
+  {
+   "idx": 126,
+   "canonical_id": "W127",
+   "romanised": "pant",
+   "bangla": "প্যান্ট",
+   "english": "Pant"
+  },
+  {
+   "idx": 127,
+   "canonical_id": "W128",
+   "romanised": "pawnadar",
+   "bangla": "পাওনাদার",
+   "english": "Creditor"
+  },
+  {
+   "idx": 128,
+   "canonical_id": "W129",
+   "romanised": "peticoat",
+   "bangla": "পেটিকোট",
+   "english": "Skirt of slip worn under a dress"
+  },
+  {
+   "idx": 129,
+   "canonical_id": "W130",
+   "romanised": "perfume",
+   "bangla": "পারফিউম",
+   "english": "Perfume"
+  },
+  {
+   "idx": 130,
+   "canonical_id": "W131",
+   "romanised": "pocket",
+   "bangla": "পকেট",
+   "english": "Pocket"
+  },
+  {
+   "idx": 131,
+   "canonical_id": "W132",
+   "romanised": "powder",
+   "bangla": "পাউডার",
+   "english": "Powder"
+  },
+  {
+   "idx": 132,
+   "canonical_id": "W133",
+   "romanised": "premik",
+   "bangla": "প্রেমিক",
+   "english": "Lover (man)"
+  },
+  {
+   "idx": 133,
+   "canonical_id": "W134",
+   "romanised": "premika",
+   "bangla": "প্রেমিকা",
+   "english": "Lover (woman)"
+  },
+  {
+   "idx": 134,
+   "canonical_id": "W135",
+   "romanised": "protibeshi",
+   "bangla": "প্রতিবেশী",
+   "english": "Neighbor"
+  },
+  {
+   "idx": 135,
+   "canonical_id": "W136",
+   "romanised": "rupa",
+   "bangla": "রূপা",
+   "english": "Silver"
+  },
+  {
+   "idx": 136,
+   "canonical_id": "W137",
+   "romanised": "sandel",
+   "bangla": "স্যান্ডেল",
+   "english": "Slipper"
+  },
+  {
+   "idx": 137,
+   "canonical_id": "W138",
+   "romanised": "shampoo",
+   "bangla": "শ্যাম্পু",
+   "english": "Shampoo"
+  },
+  {
+   "idx": 138,
+   "canonical_id": "W139",
+   "romanised": "shari",
+   "bangla": "শাড়ি",
+   "english": "Vedic Women’s Dress"
+  },
+  {
+   "idx": 139,
+   "canonical_id": "W140",
+   "romanised": "shave",
+   "bangla": "শেভ",
+   "english": "Shave"
+  },
+  {
+   "idx": 140,
+   "canonical_id": "W141",
+   "romanised": "shirt",
+   "bangla": "শার্ট",
+   "english": "Shirt"
+  },
+  {
+   "idx": 141,
+   "canonical_id": "W142",
+   "romanised": "sherwani",
+   "bangla": "শেরওয়ানি",
+   "english": "A Knee Length Coat Buttoning to the Neck"
+  },
+  {
+   "idx": 142,
+   "canonical_id": "W143",
+   "romanised": "shissho",
+   "bangla": "শিষ্য",
+   "english": "Disciple"
+  },
+  {
+   "idx": 143,
+   "canonical_id": "W144",
+   "romanised": "shuvakankhi",
+   "bangla": "শুভাকাঙ্ক্ষী",
+   "english": "Well-wisher"
+  },
+  {
+   "idx": 144,
+   "canonical_id": "W145",
+   "romanised": "sohokormi",
+   "bangla": "সহকর্মী",
+   "english": "Colleague"
+  },
+  {
+   "idx": 145,
+   "canonical_id": "W146",
+   "romanised": "sohopathi",
+   "bangla": "সহপাঠী",
+   "english": "Students who Study in the Same Class"
+  },
+  {
+   "idx": 146,
+   "canonical_id": "W147",
+   "romanised": "somoboyoshi",
+   "bangla": "সমবয়সী",
+   "english": "Of the Same Age"
+  },
+  {
+   "idx": 147,
+   "canonical_id": "W148",
+   "romanised": "somporko",
+   "bangla": "সম্পর্ক",
+   "english": "Relation"
+  },
+  {
+   "idx": 148,
+   "canonical_id": "W149",
+   "romanised": "sona",
+   "bangla": "সোনা",
+   "english": "Gold"
+  },
+  {
+   "idx": 149,
+   "canonical_id": "W150",
+   "romanised": "sotru",
+   "bangla": "শত্রু",
+   "english": "Enemy"
+  },
+  {
+   "idx": 150,
+   "canonical_id": "W151",
+   "romanised": "soyetar",
+   "bangla": "সোয়েটার",
+   "english": "Sweater"
+  },
+  {
+   "idx": 151,
+   "canonical_id": "W152",
+   "romanised": "tie",
+   "bangla": "টাই",
+   "english": "Tie"
+  },
+  {
+   "idx": 152,
+   "canonical_id": "W153",
+   "romanised": "tip",
+   "bangla": "টিপ",
+   "english": "Tip"
+  },
+  {
+   "idx": 153,
+   "canonical_id": "W154",
+   "romanised": "varate",
+   "bangla": "ভাড়াটে",
+   "english": "Tenant"
+  },
+  {
+   "idx": 154,
+   "canonical_id": "W155",
+   "romanised": "achol",
+   "bangla": "আঁচল",
+   "english": "Extension to a Garment, specially Shari"
+  },
+  {
+   "idx": 155,
+   "canonical_id": "W156",
+   "romanised": "alna",
+   "bangla": "আলনা",
+   "english": "Dress Hanger"
+  },
+  {
+   "idx": 156,
+   "canonical_id": "W157",
+   "romanised": "alo",
+   "bangla": "আলো",
+   "english": "Light"
+  },
+  {
+   "idx": 157,
+   "canonical_id": "W158",
+   "romanised": "bag",
+   "bangla": "ব্যাগ",
+   "english": "Bag"
+  },
+  {
+   "idx": 158,
+   "canonical_id": "W159",
+   "romanised": "balish",
+   "bangla": "বালিশ",
+   "english": "Pillow"
+  },
+  {
+   "idx": 159,
+   "canonical_id": "W160",
+   "romanised": "bashi",
+   "bangla": "বাঁশি",
+   "english": "Flute"
+  },
+  {
+   "idx": 160,
+   "canonical_id": "W161",
+   "romanised": "bathroom",
+   "bangla": "বাথরুম",
+   "english": "Bathroom"
+  },
+  {
+   "idx": 161,
+   "canonical_id": "W162",
+   "romanised": "bati",
+   "bangla": "বাটি",
+   "english": "Bowl"
+  },
+  {
+   "idx": 162,
+   "canonical_id": "W163",
+   "romanised": "bicha",
+   "bangla": "বিছা",
+   "english": "A type of Ornament"
+  },
+  {
+   "idx": 163,
+   "canonical_id": "W164",
+   "romanised": "bichana",
+   "bangla": "বিছানা",
+   "english": "Bed"
+  },
+  {
+   "idx": 164,
+   "canonical_id": "W165",
+   "romanised": "box",
+   "bangla": "বক্স",
+   "english": "Box"
+  },
+  {
+   "idx": 165,
+   "canonical_id": "W166",
+   "romanised": "bracelet",
+   "bangla": "ব্রেসলেট",
+   "english": "Bracelet"
+  },
+  {
+   "idx": 166,
+   "canonical_id": "W167",
+   "romanised": "bulb",
+   "bangla": "বাল্ব",
+   "english": "Bulb"
+  },
+  {
+   "idx": 167,
+   "canonical_id": "W168",
+   "romanised": "chair",
+   "bangla": "চেয়ার",
+   "english": "Chair"
+  },
+  {
+   "idx": 168,
+   "canonical_id": "W169",
+   "romanised": "chamoch",
+   "bangla": "চামচ",
+   "english": "Spoon"
+  },
+  {
+   "idx": 169,
+   "canonical_id": "W170",
+   "romanised": "chata",
+   "bangla": "ছাতা",
+   "english": "Umbrella"
+  },
+  {
+   "idx": 170,
+   "canonical_id": "W171",
+   "romanised": "chuler_band",
+   "bangla": "চুলের ব্যান্ড",
+   "english": "Hair Band"
+  },
+  {
+   "idx": 171,
+   "canonical_id": "W172",
+   "romanised": "coat",
+   "bangla": "কোট",
+   "english": "Coat"
+  },
+  {
+   "idx": 172,
+   "canonical_id": "W173",
+   "romanised": "cup",
+   "bangla": "কাপ",
+   "english": "Cup"
+  },
+  {
+   "idx": 173,
+   "canonical_id": "W174",
+   "romanised": "dhuti",
+   "bangla": "ধুতি",
+   "english": "A Loincloth"
+  },
+  {
+   "idx": 174,
+   "canonical_id": "W175",
+   "romanised": "doroja",
+   "bangla": "দরজা",
+   "english": "Door"
+  },
+  {
+   "idx": 175,
+   "canonical_id": "W176",
+   "romanised": "fan",
+   "bangla": "ফ্যান",
+   "english": "Fan"
+  },
+  {
+   "idx": 176,
+   "canonical_id": "W177",
+   "romanised": "huke",
+   "bangla": "হুক",
+   "english": "Huk"
+  },
+  {
+   "idx": 177,
+   "canonical_id": "W178",
+   "romanised": "jacket",
+   "bangla": "জ্যাকেট",
+   "english": "Jacket"
+  },
+  {
+   "idx": 178,
+   "canonical_id": "W179",
+   "romanised": "janala",
+   "bangla": "জানালা",
+   "english": "Window"
+  },
+  {
+   "idx": 179,
+   "canonical_id": "W180",
+   "romanised": "janggia",
+   "bangla": "জাঙ্গিয়া",
+   "english": "Men’s Undergarment"
+  },
+  {
+   "idx": 180,
+   "canonical_id": "W181",
+   "romanised": "jeans",
+   "bangla": "জিন্স",
+   "english": "Jeans"
+  },
+  {
+   "idx": 181,
+   "canonical_id": "W182",
+   "romanised": "jersey",
+   "bangla": "জার্সি",
+   "english": "Jersey"
+  },
+  {
+   "idx": 182,
+   "canonical_id": "W183",
+   "romanised": "jhuri",
+   "bangla": "ঝুড়ি",
+   "english": "Basket"
+  },
+  {
+   "idx": 183,
+   "canonical_id": "W184",
+   "romanised": "kachi",
+   "bangla": "কাঁচি",
+   "english": "Scissors"
+  },
+  {
+   "idx": 184,
+   "canonical_id": "W185",
+   "romanised": "kamiz",
+   "bangla": "কামিজ",
+   "english": "A Long Tunic Worn in the Indian Subcontinent"
+  },
+  {
+   "idx": 185,
+   "canonical_id": "W186",
+   "romanised": "katachamoch",
+   "bangla": "কাঁটাচামচ",
+   "english": "Fork"
+  },
+  {
+   "idx": 186,
+   "canonical_id": "W187",
+   "romanised": "khopa",
+   "bangla": "খোঁপা",
+   "english": "Braid"
+  },
+  {
+   "idx": 187,
+   "canonical_id": "W188",
+   "romanised": "khopar_kata",
+   "bangla": "খোঁপার কাঁটা",
+   "english": "Hairpin"
+  },
+  {
+   "idx": 188,
+   "canonical_id": "W189",
+   "romanised": "khorom",
+   "bangla": "খড়ম",
+   "english": "A type of Slipper"
+  },
+  {
+   "idx": 189,
+   "canonical_id": "W190",
+   "romanised": "locket",
+   "bangla": "লকেট",
+   "english": "Locket"
+  },
+  {
+   "idx": 190,
+   "canonical_id": "W191",
+   "romanised": "mafler",
+   "bangla": "মাফলার",
+   "english": "Neck Scarf"
+  },
+  {
+   "idx": 191,
+   "canonical_id": "W192",
+   "romanised": "mora",
+   "bangla": "মোড়া",
+   "english": "Stool"
+  },
+  {
+   "idx": 192,
+   "canonical_id": "W193",
+   "romanised": "moshari",
+   "bangla": "মশারি",
+   "english": "Mosquito Net"
+  },
+  {
+   "idx": 193,
+   "canonical_id": "W194",
+   "romanised": "nakful",
+   "bangla": "নাকফুল",
+   "english": "Nose-pin"
+  },
+  {
+   "idx": 194,
+   "canonical_id": "W195",
+   "romanised": "nighty",
+   "bangla": "নাইটি",
+   "english": "Nighty"
+  },
+  {
+   "idx": 195,
+   "canonical_id": "W196",
+   "romanised": "nolok",
+   "bangla": "নোলক",
+   "english": "Nose Ring"
+  },
+  {
+   "idx": 196,
+   "canonical_id": "W197",
+   "romanised": "nupur",
+   "bangla": "নূপুর",
+   "english": "Anklet"
+  },
+  {
+   "idx": 197,
+   "canonical_id": "W198",
+   "romanised": "pagri",
+   "bangla": "পাগড়ি",
+   "english": "Turban"
+  },
+  {
+   "idx": 198,
+   "canonical_id": "W199",
+   "romanised": "plate",
+   "bangla": "প্লেট",
+   "english": "Plate"
+  },
+  {
+   "idx": 199,
+   "canonical_id": "W200",
+   "romanised": "raincoat",
+   "bangla": "রেইনকোট",
+   "english": "Raincoat"
+  },
+  {
+   "idx": 200,
+   "canonical_id": "W201",
+   "romanised": "saloar",
+   "bangla": "সালোয়ার",
+   "english": "Women’s Trouser"
+  },
+  {
+   "idx": 201,
+   "canonical_id": "W202",
+   "romanised": "scarf",
+   "bangla": "স্কার্ফ",
+   "english": "Scarf"
+  },
+  {
+   "idx": 202,
+   "canonical_id": "W203",
+   "romanised": "semiz",
+   "bangla": "সেমিজ",
+   "english": "Women’s Undergarment"
+  },
+  {
+   "idx": 203,
+   "canonical_id": "W204",
+   "romanised": "sunglass",
+   "bangla": "সানগ্লাস",
+   "english": "Sunglasses"
+  },
+  {
+   "idx": 204,
+   "canonical_id": "W205",
+   "romanised": "suta",
+   "bangla": "সুতা",
+   "english": "Thread"
+  },
+  {
+   "idx": 205,
+   "canonical_id": "W206",
+   "romanised": "tabeel",
+   "bangla": "টেবিল",
+   "english": "Table"
+  },
+  {
+   "idx": 206,
+   "canonical_id": "W207",
+   "romanised": "telephone",
+   "bangla": "টেলিফোন",
+   "english": "Telephone"
+  },
+  {
+   "idx": 207,
+   "canonical_id": "W208",
+   "romanised": "tiepin",
+   "bangla": "টাইপিন",
+   "english": "Tiepin"
+  },
+  {
+   "idx": 208,
+   "canonical_id": "W209",
+   "romanised": "tikli",
+   "bangla": "টিকলি",
+   "english": "An ornament worn in the forehead"
+  },
+  {
+   "idx": 209,
+   "canonical_id": "W210",
+   "romanised": "toothbrush",
+   "bangla": "টুথব্রাশ",
+   "english": "Toothbrush"
+  },
+  {
+   "idx": 210,
+   "canonical_id": "W211",
+   "romanised": "toothpaste",
+   "bangla": "টুথপেস্ট",
+   "english": "Toothpaste"
+  },
+  {
+   "idx": 211,
+   "canonical_id": "W212",
+   "romanised": "tshirt",
+   "bangla": "টিশার্ট",
+   "english": "T-shirt"
+  },
+  {
+   "idx": 212,
+   "canonical_id": "W213",
+   "romanised": "tubelight",
+   "bangla": "টিউবলাইট",
+   "english": "Tube Light"
+  },
+  {
+   "idx": 213,
+   "canonical_id": "W214",
+   "romanised": "tv",
+   "bangla": "টিভি",
+   "english": "TV"
+  },
+  {
+   "idx": 214,
+   "canonical_id": "W215",
+   "romanised": "ac",
+   "bangla": "এসি",
+   "english": "AC"
+  },
+  {
+   "idx": 215,
+   "canonical_id": "W216",
+   "romanised": "apartment",
+   "bangla": "অ্যাপার্টমেন্ট",
+   "english": "Apartment"
+  },
+  {
+   "idx": 216,
+   "canonical_id": "W217",
+   "romanised": "audio_cassette",
+   "bangla": "অডিও ক্যাসেট",
+   "english": "Audio Cassette"
+  },
+  {
+   "idx": 217,
+   "canonical_id": "W218",
+   "romanised": "ayna",
+   "bangla": "আয়না",
+   "english": "Looking Mirror"
+  },
+  {
+   "idx": 218,
+   "canonical_id": "W219",
+   "romanised": "balti",
+   "bangla": "বালতি",
+   "english": "Water Bucket"
+  },
+  {
+   "idx": 219,
+   "canonical_id": "W220",
+   "romanised": "balu",
+   "bangla": "বালু",
+   "english": "Sand"
+  },
+  {
+   "idx": 220,
+   "canonical_id": "W221",
+   "romanised": "berar_ghor",
+   "bangla": "বেড়ার ঘর",
+   "english": "A type of Hut"
+  },
+  {
+   "idx": 221,
+   "canonical_id": "W222",
+   "romanised": "basin",
+   "bangla": "বেসিন",
+   "english": "Basin"
+  },
+  {
+   "idx": 222,
+   "canonical_id": "W223",
+   "romanised": "bichanar_chador",
+   "bangla": "বিছানার চাদর",
+   "english": "Bed Sheet"
+  },
+  {
+   "idx": 223,
+   "canonical_id": "W224",
+   "romanised": "bodna",
+   "bangla": "বদনা",
+   "english": "Toilet Wash Jug"
+  },
+  {
+   "idx": 224,
+   "canonical_id": "W225",
+   "romanised": "bookshelf",
+   "bangla": "বুকশেলফ",
+   "english": "Bookshelf"
+  },
+  {
+   "idx": 225,
+   "canonical_id": "W226",
+   "romanised": "briefcase",
+   "bangla": "ব্রিফকেস",
+   "english": "Briefcase"
+  },
+  {
+   "idx": 226,
+   "canonical_id": "W227",
+   "romanised": "calling_bell",
+   "bangla": "কলিং বেল",
+   "english": "Calling Bell"
+  },
+  {
+   "idx": 227,
+   "canonical_id": "W228",
+   "romanised": "cassette_player",
+   "bangla": "ক্যাসেট প্লেয়ার",
+   "english": "Cassette Player"
+  },
+  {
+   "idx": 228,
+   "canonical_id": "W229",
+   "romanised": "chad",
+   "bangla": "চাঁদ",
+   "english": "Moon"
+  },
+  {
+   "idx": 229,
+   "canonical_id": "W230",
+   "romanised": "sakuni",
+   "bangla": "ছাঁকনি",
+   "english": "Strainer"
+  },
+  {
+   "idx": 230,
+   "canonical_id": "W231",
+   "romanised": "chula",
+   "bangla": "চুলা",
+   "english": "Cooker/Stove"
+  },
+  {
+   "idx": 231,
+   "canonical_id": "W232",
+   "romanised": "dalan",
+   "bangla": "দালান",
+   "english": "Building"
+  },
+  {
+   "idx": 232,
+   "canonical_id": "W233",
+   "romanised": "deyal",
+   "bangla": "দেয়াল",
+   "english": "Wall"
+  },
+  {
+   "idx": 233,
+   "canonical_id": "W234",
+   "romanised": "eit",
+   "bangla": "ইট",
+   "english": "Brick"
+  },
+  {
+   "idx": 234,
+   "canonical_id": "W235",
+   "romanised": "elomelo",
+   "bangla": "এলোমেলো",
+   "english": "Haphazard"
+  },
+  {
+   "idx": 235,
+   "canonical_id": "W236",
+   "romanised": "frige",
+   "bangla": "ফ্রিজ",
+   "english": "Fridge"
+  },
+  {
+   "idx": 236,
+   "canonical_id": "W237",
+   "romanised": "fry_pan",
+   "bangla": "ফ্রাই প্যান",
+   "english": "Fry Pan"
+  },
+  {
+   "idx": 237,
+   "canonical_id": "W238",
+   "romanised": "fuldani",
+   "bangla": "ফুলদানি",
+   "english": "Flower Vase"
+  },
+  {
+   "idx": 238,
+   "canonical_id": "W239",
+   "romanised": "galicha",
+   "bangla": "গালিচা",
+   "english": "Rug/Carpet"
+  },
+  {
+   "idx": 239,
+   "canonical_id": "W240",
+   "romanised": "gamcha",
+   "bangla": "গামছা",
+   "english": "Towel"
+  },
+  {
+   "idx": 240,
+   "canonical_id": "W241",
+   "romanised": "istiri",
+   "bangla": "ইস্ত্রি",
+   "english": "Iron"
+  },
+  {
+   "idx": 241,
+   "canonical_id": "W242",
+   "romanised": "jharu",
+   "bangla": "ঝাড়ু",
+   "english": "Broom"
+  },
+  {
+   "idx": 242,
+   "canonical_id": "W243",
+   "romanised": "jog",
+   "bangla": "জগ",
+   "english": "Jug"
+  },
+  {
+   "idx": 243,
+   "canonical_id": "W244",
+   "romanised": "katha",
+   "bangla": "কাঁথা",
+   "english": "Decorated Bed Sheet"
+  },
+  {
+   "idx": 244,
+   "canonical_id": "W245",
+   "romanised": "kettle",
+   "bangla": "কেটলি",
+   "english": "Kettle"
+  },
+  {
+   "idx": 245,
+   "canonical_id": "W246",
+   "romanised": "kokkho",
+   "bangla": "কক্ষ",
+   "english": "Room"
+  },
+  {
+   "idx": 246,
+   "canonical_id": "W247",
+   "romanised": "kua",
+   "bangla": "কুয়া",
+   "english": "Well"
+  },
+  {
+   "idx": 247,
+   "canonical_id": "W248",
+   "romanised": "kure_ghor",
+   "bangla": "কুঁড়েঘর",
+   "english": "Hut"
+  },
+  {
+   "idx": 248,
+   "canonical_id": "W249",
+   "romanised": "lep",
+   "bangla": "লেপ",
+   "english": "A type of Blanket"
+  },
+  {
+   "idx": 249,
+   "canonical_id": "W250",
+   "romanised": "lift",
+   "bangla": "লিফট",
+   "english": "Lift"
+  },
+  {
+   "idx": 250,
+   "canonical_id": "W251",
+   "romanised": "matir_ghor",
+   "bangla": "মাটির ঘর",
+   "english": "House Made of Mud"
+  },
+  {
+   "idx": 251,
+   "canonical_id": "W252",
+   "romanised": "mejhe",
+   "bangla": "মেঝে",
+   "english": "Floor"
+  },
+  {
+   "idx": 252,
+   "canonical_id": "W253",
+   "romanised": "mombati",
+   "bangla": "মোমবাতি",
+   "english": "Wax Candle"
+  },
+  {
+   "idx": 253,
+   "canonical_id": "W254",
+   "romanised": "mog",
+   "bangla": "মগ",
+   "english": "Mug"
+  },
+  {
+   "idx": 254,
+   "canonical_id": "W255",
+   "romanised": "nolkup",
+   "bangla": "নলকূপ",
+   "english": "Tube Well"
+  },
+  {
+   "idx": 255,
+   "canonical_id": "W256",
+   "romanised": "panir_kol",
+   "bangla": "পানির কল",
+   "english": "Water Tap"
+  },
+  {
+   "idx": 256,
+   "canonical_id": "W257",
+   "romanised": "porda",
+   "bangla": "পর্দা",
+   "english": "Curtain"
+  },
+  {
+   "idx": 257,
+   "canonical_id": "W258",
+   "romanised": "pressure_cooker",
+   "bangla": "প্রেসার কুকার",
+   "english": "Pressure Cooker"
+  },
+  {
+   "idx": 258,
+   "canonical_id": "W259",
+   "romanised": "pukur",
+   "bangla": "পুকুর",
+   "english": "Pond"
+  },
+  {
+   "idx": 259,
+   "canonical_id": "W260",
+   "romanised": "radio",
+   "bangla": "রেডিও",
+   "english": "Radio"
+  },
+  {
+   "idx": 260,
+   "canonical_id": "W261",
+   "romanised": "rumal",
+   "bangla": "রুমাল",
+   "english": "Handkerchief"
+  },
+  {
+   "idx": 261,
+   "canonical_id": "W262",
+   "romanised": "saban",
+   "bangla": "সাবান",
+   "english": "Soap"
+  },
+  {
+   "idx": 262,
+   "canonical_id": "W263",
+   "romanised": "sajano",
+   "bangla": "সাজানো",
+   "english": "Arrange/Furnish/Org anize"
+  },
+  {
+   "idx": 263,
+   "canonical_id": "W264",
+   "romanised": "cement",
+   "bangla": "সিমেন্ট",
+   "english": "Cement"
+  },
+  {
+   "idx": 264,
+   "canonical_id": "W265",
+   "romanised": "siri",
+   "bangla": "সিঁড়ি",
+   "english": "Stairs"
+  },
+  {
+   "idx": 265,
+   "canonical_id": "W266",
+   "romanised": "sofa",
+   "bangla": "সোফা",
+   "english": "Sofa"
+  },
+  {
+   "idx": 266,
+   "canonical_id": "W267",
+   "romanised": "suitcase",
+   "bangla": "স্যুটকেস",
+   "english": "Suitcase"
+  },
+  {
+   "idx": 267,
+   "canonical_id": "W268",
+   "romanised": "switch",
+   "bangla": "সুইচ",
+   "english": "Switch"
+  },
+  {
+   "idx": 268,
+   "canonical_id": "W269",
+   "romanised": "table_lamp",
+   "bangla": "টেবিল ল্যাম্প",
+   "english": "Table Lamp"
+  },
+  {
+   "idx": 269,
+   "canonical_id": "W270",
+   "romanised": "tiner_ghor",
+   "bangla": "টিনের ঘর",
+   "english": "House with Roof of Iron Sheets"
+  },
+  {
+   "idx": 270,
+   "canonical_id": "W271",
+   "romanised": "torchlight",
+   "bangla": "টর্চ লাইট",
+   "english": "Torchlight"
+  },
+  {
+   "idx": 271,
+   "canonical_id": "W272",
+   "romanised": "upokoron",
+   "bangla": "উপকরণ",
+   "english": "Ingredients"
+  },
+  {
+   "idx": 272,
+   "canonical_id": "W273",
+   "romanised": "baranda",
+   "bangla": "বারান্দা",
+   "english": "Veranda"
+  },
+  {
+   "idx": 273,
+   "canonical_id": "W274",
+   "romanised": "washing_machine",
+   "bangla": "ওয়াশিং মেশিন",
+   "english": "Washing Machine"
+  },
+  {
+   "idx": 274,
+   "canonical_id": "W275",
+   "romanised": "ashtray",
+   "bangla": "অ্যাশট্রে",
+   "english": "Ashtray"
+  },
+  {
+   "idx": 275,
+   "canonical_id": "W276",
+   "romanised": "blender",
+   "bangla": "ব্লেন্ডার",
+   "english": "Blender Machine"
+  },
+  {
+   "idx": 276,
+   "canonical_id": "W277",
+   "romanised": "boti",
+   "bangla": "বঁটি",
+   "english": "A Long Curved Blade"
+  },
+  {
+   "idx": 277,
+   "canonical_id": "W278",
+   "romanised": "chaku",
+   "bangla": "চাকু",
+   "english": "Knife"
+  },
+  {
+   "idx": 278,
+   "canonical_id": "W279",
+   "romanised": "chimney",
+   "bangla": "চিমনি",
+   "english": "Chimney"
+  },
+  {
+   "idx": 279,
+   "canonical_id": "W280",
+   "romanised": "chitkani",
+   "bangla": "ছিটকিনি",
+   "english": "Tower Bolt for Door"
+  },
+  {
+   "idx": 280,
+   "canonical_id": "W281",
+   "romanised": "daa",
+   "bangla": "দা",
+   "english": "Long Cutting Blade"
+  },
+  {
+   "idx": 281,
+   "canonical_id": "W282",
+   "romanised": "diasalai",
+   "bangla": "দিয়াশলাই",
+   "english": "Match Stick"
+  },
+  {
+   "idx": 282,
+   "canonical_id": "W283",
+   "romanised": "detergent_powder",
+   "bangla": "ডিটারজেন্ট পাউডার",
+   "english": "Detergent Powder"
+  },
+  {
+   "idx": 283,
+   "canonical_id": "W284",
+   "romanised": "dori",
+   "bangla": "দড়ি",
+   "english": "Rope"
+  },
+  {
+   "idx": 284,
+   "canonical_id": "W285",
+   "romanised": "grill",
+   "bangla": "গ্রিল",
+   "english": "Grill"
+  },
+  {
+   "idx": 285,
+   "canonical_id": "W286",
+   "romanised": "hanger",
+   "bangla": "হ্যাঙ্গার",
+   "english": "Hanger"
+  },
+  {
+   "idx": 286,
+   "canonical_id": "W287",
+   "romanised": "hurricane",
+   "bangla": "হারিকেন",
+   "english": "Oil Lantern"
+  },
+  {
+   "idx": 287,
+   "canonical_id": "W288",
+   "romanised": "kombol",
+   "bangla": "কম্বল",
+   "english": "Blanket"
+  },
+  {
+   "idx": 288,
+   "canonical_id": "W289",
+   "romanised": "komod",
+   "bangla": "কমোড",
+   "english": "Commode"
+  },
+  {
+   "idx": 289,
+   "canonical_id": "W290",
+   "romanised": "korat",
+   "bangla": "করাত",
+   "english": "Saw"
+  },
+  {
+   "idx": 290,
+   "canonical_id": "W291",
+   "romanised": "microwave_oven",
+   "bangla": "মাইক্রোওয়েভ ওভেন",
+   "english": "Microwave Oven"
+  },
+  {
+   "idx": 291,
+   "canonical_id": "W292",
+   "romanised": "papos",
+   "bangla": "পাপোশ",
+   "english": "Door Mat"
+  },
+  {
+   "idx": 292,
+   "canonical_id": "W293",
+   "romanised": "perek",
+   "bangla": "পেরেক",
+   "english": "Nail"
+  },
+  {
+   "idx": 293,
+   "canonical_id": "W294",
+   "romanised": "ramda",
+   "bangla": "রামদা",
+   "english": "A type of Long blade"
+  },
+  {
+   "idx": 294,
+   "canonical_id": "W295",
+   "romanised": "screw",
+   "bangla": "স্ক্রু",
+   "english": "Screw"
+  },
+  {
+   "idx": 295,
+   "canonical_id": "W296",
+   "romanised": "tangki",
+   "bangla": "ট্যাঙ্কি",
+   "english": "Tank"
+  },
+  {
+   "idx": 296,
+   "canonical_id": "W297",
+   "romanised": "tar",
+   "bangla": "তার",
+   "english": "Wire"
+  },
+  {
+   "idx": 297,
+   "canonical_id": "W298",
+   "romanised": "tob",
+   "bangla": "টব",
+   "english": "Flower Tub"
+  },
+  {
+   "idx": 298,
+   "canonical_id": "W299",
+   "romanised": "toilet_tissue",
+   "bangla": "টয়লেট টিস্যু",
+   "english": "Toilet Tissue"
+  },
+  {
+   "idx": 299,
+   "canonical_id": "W300",
+   "romanised": "uthan",
+   "bangla": "উঠান",
+   "english": "Lawn"
+  },
+  {
+   "idx": 300,
+   "canonical_id": "W301",
+   "romanised": "alkatra",
+   "bangla": "আলকাতরা",
+   "english": "Tar"
+  },
+  {
+   "idx": 301,
+   "canonical_id": "W302",
+   "romanised": "bash",
+   "bangla": "বাঁশ",
+   "english": "Bamboo"
+  },
+  {
+   "idx": 302,
+   "canonical_id": "W303",
+   "romanised": "beluni",
+   "bangla": "বেলুন",
+   "english": "Roti Roller"
+  },
+  {
+   "idx": 303,
+   "canonical_id": "W304",
+   "romanised": "bottle",
+   "bangla": "বোতল",
+   "english": "Bottle"
+  },
+  {
+   "idx": 304,
+   "canonical_id": "W305",
+   "romanised": "boyam",
+   "bangla": "বয়াম",
+   "english": "Jar"
+  },
+  {
+   "idx": 305,
+   "canonical_id": "W306",
+   "romanised": "chauni",
+   "bangla": "ছাউনি",
+   "english": "Shed"
+  },
+  {
+   "idx": 306,
+   "canonical_id": "W307",
+   "romanised": "chori",
+   "bangla": "ছড়ি",
+   "english": "Walking Stick"
+  },
+  {
+   "idx": 307,
+   "canonical_id": "W308",
+   "romanised": "chun",
+   "bangla": "চুন",
+   "english": "Lime"
+  },
+  {
+   "idx": 308,
+   "canonical_id": "W309",
+   "romanised": "dhakna",
+   "bangla": "ঢাকনা",
+   "english": "A Cover"
+  },
+  {
+   "idx": 309,
+   "canonical_id": "W310",
+   "romanised": "dolna",
+   "bangla": "দোলনা",
+   "english": "Cradle"
+  },
+  {
+   "idx": 310,
+   "canonical_id": "W311",
+   "romanised": "dhol",
+   "bangla": "ঢোল",
+   "english": "Drum"
+  },
+  {
+   "idx": 311,
+   "canonical_id": "W312",
+   "romanised": "drawer",
+   "bangla": "ড্রয়ার",
+   "english": "Drawer"
+  },
+  {
+   "idx": 312,
+   "canonical_id": "W313",
+   "romanised": "file",
+   "bangla": "ফাইল",
+   "english": "File"
+  },
+  {
+   "idx": 313,
+   "canonical_id": "W314",
+   "romanised": "flask",
+   "bangla": "ফ্লাস্ক",
+   "english": "Flask"
+  },
+  {
+   "idx": 314,
+   "canonical_id": "W315",
+   "romanised": "foam",
+   "bangla": "ফোম",
+   "english": "Foam"
+  },
+  {
+   "idx": 315,
+   "canonical_id": "W316",
+   "romanised": "folder",
+   "bangla": "ফোল্ডার",
+   "english": "Folder"
+  },
+  {
+   "idx": 316,
+   "canonical_id": "W317",
+   "romanised": "gamla",
+   "bangla": "গামলা",
+   "english": "Big Bowl"
+  },
+  {
+   "idx": 317,
+   "canonical_id": "W318",
+   "romanised": "ghorer_khuti",
+   "bangla": "ঘরের খুঁটি",
+   "english": "Pillar"
+  },
+  {
+   "idx": 318,
+   "canonical_id": "W319",
+   "romanised": "godi",
+   "bangla": "গদি",
+   "english": "Sitting place"
+  },
+  {
+   "idx": 319,
+   "canonical_id": "W320",
+   "romanised": "gooal_ghor",
+   "bangla": "গোয়াল ঘর",
+   "english": "Cattle House"
+  },
+  {
+   "idx": 320,
+   "canonical_id": "W321",
+   "romanised": "haman_dista",
+   "bangla": "হামান দিস্তা",
+   "english": "Pounder/Mortar"
+  },
+  {
+   "idx": 321,
+   "canonical_id": "W322",
+   "romanised": "hari",
+   "bangla": "হাঁড়ি",
+   "english": "Cooking Pan"
+  },
+  {
+   "idx": 322,
+   "canonical_id": "W323",
+   "romanised": "haturi",
+   "bangla": "হাতুড়ি",
+   "english": "Hammer"
+  },
+  {
+   "idx": 323,
+   "canonical_id": "W324",
+   "romanised": "jhul_jharu",
+   "bangla": "ঝুল ঝাড়ু",
+   "english": "Broom Stick"
+  },
+  {
+   "idx": 324,
+   "canonical_id": "W325",
+   "romanised": "jutar_tak",
+   "bangla": "জুতার তাক",
+   "english": "Shoe Rack"
+  },
+  {
+   "idx": 325,
+   "canonical_id": "W326",
+   "romanised": "kaste",
+   "bangla": "কাস্তে",
+   "english": "Sickle"
+  },
+  {
+   "idx": 326,
+   "canonical_id": "W327",
+   "romanised": "khor",
+   "bangla": "খড়",
+   "english": "Straw"
+  },
+  {
+   "idx": 327,
+   "canonical_id": "W328",
+   "romanised": "khunti",
+   "bangla": "খুন্তি",
+   "english": "Cooking Spud"
+  },
+  {
+   "idx": 328,
+   "canonical_id": "W329",
+   "romanised": "kokil",
+   "bangla": "কোকিল",
+   "english": "Koyel"
+  },
+  {
+   "idx": 329,
+   "canonical_id": "W330",
+   "romanised": "kushon",
+   "bangla": "কুশন",
+   "english": "Kushon/Cushion"
+  },
+  {
+   "idx": 330,
+   "canonical_id": "W331",
+   "romanised": "lighter",
+   "bangla": "লাইটার",
+   "english": "Lighter"
+  },
+  {
+   "idx": 331,
+   "canonical_id": "W332",
+   "romanised": "madur",
+   "bangla": "মাদুর",
+   "english": "Mat"
+  },
+  {
+   "idx": 332,
+   "canonical_id": "W333",
+   "romanised": "moi",
+   "bangla": "মই",
+   "english": "Ladder"
+  },
+  {
+   "idx": 333,
+   "canonical_id": "W334",
+   "romanised": "nirani",
+   "bangla": "নিড়ানি",
+   "english": "Weeder"
+  },
+  {
+   "idx": 334,
+   "canonical_id": "W335",
+   "romanised": "pakha",
+   "bangla": "পাখা",
+   "english": "Hand Fan"
+  },
+  {
+   "idx": 335,
+   "canonical_id": "W336",
+   "romanised": "paan",
+   "bangla": "পান",
+   "english": "Pan"
+  },
+  {
+   "idx": 336,
+   "canonical_id": "W337",
+   "romanised": "punching_machine",
+   "bangla": "পাঞ্চিং মেশিন",
+   "english": "Punching Machine"
+  },
+  {
+   "idx": 337,
+   "canonical_id": "W338",
+   "romanised": "pin",
+   "bangla": "পিন",
+   "english": "Pin"
+  },
+  {
+   "idx": 338,
+   "canonical_id": "W339",
+   "romanised": "plastic",
+   "bangla": "প্লাস্টিক",
+   "english": "Plastic"
+  },
+  {
+   "idx": 339,
+   "canonical_id": "W340",
+   "romanised": "plug",
+   "bangla": "প্লাগ",
+   "english": "Plug"
+  },
+  {
+   "idx": 340,
+   "canonical_id": "W341",
+   "romanised": "prasad",
+   "bangla": "প্রাসাদ",
+   "english": "Castle"
+  },
+  {
+   "idx": 341,
+   "canonical_id": "W342",
+   "romanised": "prodip",
+   "bangla": "প্রদীপ",
+   "english": "Lamp"
+  },
+  {
+   "idx": 342,
+   "canonical_id": "W343",
+   "romanised": "sech",
+   "bangla": "সেচ",
+   "english": "Watering"
+  },
+  {
+   "idx": 343,
+   "canonical_id": "W344",
+   "romanised": "shelai_machine",
+   "bangla": "সেলাই মেশিন",
+   "english": "Sewing Machine"
+  },
+  {
+   "idx": 344,
+   "canonical_id": "W345",
+   "romanised": "shawer",
+   "bangla": "শাওয়ার",
+   "english": "Shower"
+  },
+  {
+   "idx": 345,
+   "canonical_id": "W346",
+   "romanised": "staplar",
+   "bangla": "স্ট্যাপলার",
+   "english": "Stapler"
+  },
+  {
+   "idx": 346,
+   "canonical_id": "W347",
+   "romanised": "sui",
+   "bangla": "সুঁই",
+   "english": "Needle"
+  },
+  {
+   "idx": 347,
+   "canonical_id": "W348",
+   "romanised": "tabu",
+   "bangla": "তাঁবু",
+   "english": "Tent"
+  },
+  {
+   "idx": 348,
+   "canonical_id": "W349",
+   "romanised": "tak",
+   "bangla": "তাক",
+   "english": "Rack"
+  },
+  {
+   "idx": 349,
+   "canonical_id": "W350",
+   "romanised": "tiffin_carrier",
+   "bangla": "টিফিন ক্যারিয়ার",
+   "english": "Tiffin Carrier"
+  },
+  {
+   "idx": 350,
+   "canonical_id": "W351",
+   "romanised": "aids",
+   "bangla": "এইডস",
+   "english": "AIDS"
+  },
+  {
+   "idx": 351,
+   "canonical_id": "W352",
+   "romanised": "baat",
+   "bangla": "বাত",
+   "english": "Arthritis"
+  },
+  {
+   "idx": 352,
+   "canonical_id": "W353",
+   "romanised": "baandej",
+   "bangla": "ব্যান্ডেজ",
+   "english": "Bandage"
+  },
+  {
+   "idx": 353,
+   "canonical_id": "W354",
+   "romanised": "capsule",
+   "bangla": "ক্যাপসুল",
+   "english": "Capsule"
+  },
+  {
+   "idx": 354,
+   "canonical_id": "W355",
+   "romanised": "chikissha",
+   "bangla": "চিকিৎসা",
+   "english": "Treatment"
+  },
+  {
+   "idx": 355,
+   "canonical_id": "W356",
+   "romanised": "chokh_utha",
+   "bangla": "চোখ ওঠা",
+   "english": "Conjunctivitis"
+  },
+  {
+   "idx": 356,
+   "canonical_id": "W357",
+   "romanised": "dengue",
+   "bangla": "ডেঙ্গু",
+   "english": "Dengue"
+  },
+  {
+   "idx": 357,
+   "canonical_id": "W358",
+   "romanised": "doctor",
+   "bangla": "ডক্টর",
+   "english": "Doctor"
+  },
+  {
+   "idx": 358,
+   "canonical_id": "W359",
+   "romanised": "dongson",
+   "bangla": "দংশন",
+   "english": "Bite"
+  },
+  {
+   "idx": 359,
+   "canonical_id": "W360",
+   "romanised": "durbol",
+   "bangla": "দুর্বল",
+   "english": "Weak"
+  },
+  {
+   "idx": 360,
+   "canonical_id": "W361",
+   "romanised": "fora",
+   "bangla": "ফোড়া",
+   "english": "Skin Infection or Abscess"
+  },
+  {
+   "idx": 361,
+   "canonical_id": "W362",
+   "romanised": "ghamachi",
+   "bangla": "ঘামাচি",
+   "english": "Heat Rash"
+  },
+  {
+   "idx": 362,
+   "canonical_id": "W363",
+   "romanised": "golgondo",
+   "bangla": "গলগণ্ড",
+   "english": "Goitre"
+  },
+  {
+   "idx": 363,
+   "canonical_id": "W364",
+   "romanised": "homeopathy",
+   "bangla": "হোমিওপ্যাথি",
+   "english": "Homeopathy"
+  },
+  {
+   "idx": 364,
+   "canonical_id": "W365",
+   "romanised": "hospital",
+   "bangla": "হাসপাতাল",
+   "english": "Hospital"
+  },
+  {
+   "idx": 365,
+   "canonical_id": "W366",
+   "romanised": "hridrog",
+   "bangla": "হৃদরোগ",
+   "english": "Cardiac Disease"
+  },
+  {
+   "idx": 366,
+   "canonical_id": "W367",
+   "romanised": "injection",
+   "bangla": "ইনজেকশন",
+   "english": "Injection"
+  },
+  {
+   "idx": 367,
+   "canonical_id": "W368",
+   "romanised": "jibanu",
+   "bangla": "জীবাণু",
+   "english": "Germ"
+  },
+  {
+   "idx": 368,
+   "canonical_id": "W369",
+   "romanised": "jokkha",
+   "bangla": "যক্ষ্মা",
+   "english": "Tuberculosis"
+  },
+  {
+   "idx": 369,
+   "canonical_id": "W370",
+   "romanised": "jondis",
+   "bangla": "জন্ডিস",
+   "english": "Jaundice"
+  },
+  {
+   "idx": 370,
+   "canonical_id": "W371",
+   "romanised": "jor",
+   "bangla": "জ্বর",
+   "english": "Fever"
+  },
+  {
+   "idx": 371,
+   "canonical_id": "W372",
+   "romanised": "kashi",
+   "bangla": "কাশি",
+   "english": "Cough"
+  },
+  {
+   "idx": 372,
+   "canonical_id": "W373",
+   "romanised": "khoto",
+   "bangla": "ক্ষত",
+   "english": "Injury"
+  },
+  {
+   "idx": 373,
+   "canonical_id": "W374",
+   "romanised": "krimi",
+   "bangla": "কৃমি",
+   "english": "Worm"
+  },
+  {
+   "idx": 374,
+   "canonical_id": "W375",
+   "romanised": "mask",
+   "bangla": "মাস্ক",
+   "english": "Mask"
+  },
+  {
+   "idx": 375,
+   "canonical_id": "W376",
+   "romanised": "matha_betha",
+   "bangla": "মাথা ব্যথা",
+   "english": "Headache"
+  },
+  {
+   "idx": 376,
+   "canonical_id": "W377",
+   "romanised": "malaria",
+   "bangla": "ম্যালেরিয়া",
+   "english": "Malaria"
+  },
+  {
+   "idx": 377,
+   "canonical_id": "W378",
+   "romanised": "molom",
+   "bangla": "মলম",
+   "english": "Ointment"
+  },
+  {
+   "idx": 378,
+   "canonical_id": "W379",
+   "romanised": "niramoy",
+   "bangla": "নিরাময়",
+   "english": "Heal"
+  },
+  {
+   "idx": 379,
+   "canonical_id": "W380",
+   "romanised": "nurse",
+   "bangla": "নার্স",
+   "english": "Nurse"
+  },
+  {
+   "idx": 380,
+   "canonical_id": "W381",
+   "romanised": "obos",
+   "bangla": "অবশ",
+   "english": "Paralyzed"
+  },
+  {
+   "idx": 381,
+   "canonical_id": "W382",
+   "romanised": "oggan",
+   "bangla": "অজ্ঞান",
+   "english": "Senseless"
+  },
+  {
+   "idx": 382,
+   "canonical_id": "W383",
+   "romanised": "onidra",
+   "bangla": "অনিদ্রা",
+   "english": "Insomnia"
+  },
+  {
+   "idx": 383,
+   "canonical_id": "W384",
+   "romanised": "opusti",
+   "bangla": "অপুষ্টি",
+   "english": "Poor Nutrition"
+  },
+  {
+   "idx": 384,
+   "canonical_id": "W385",
+   "romanised": "oruchi",
+   "bangla": "অরুচি",
+   "english": "Lack of Appetite"
+  },
+  {
+   "idx": 385,
+   "canonical_id": "W386",
+   "romanised": "oshosthi",
+   "bangla": "অস্বস্তি",
+   "english": "Uncomfortable"
+  },
+  {
+   "idx": 386,
+   "canonical_id": "W387",
+   "romanised": "oshustho",
+   "bangla": "অসুস্থ",
+   "english": "Sick"
+  },
+  {
+   "idx": 387,
+   "canonical_id": "W388",
+   "romanised": "ostropochar",
+   "bangla": "অস্ত্রোপচার",
+   "english": "Surgery"
+  },
+  {
+   "idx": 388,
+   "canonical_id": "W389",
+   "romanised": "ousod",
+   "bangla": "ঔষধ",
+   "english": "Medicine"
+  },
+  {
+   "idx": 389,
+   "canonical_id": "W390",
+   "romanised": "savlon",
+   "bangla": "স্যাভলন",
+   "english": "Savlon"
+  },
+  {
+   "idx": 390,
+   "canonical_id": "W391",
+   "romanised": "shustho",
+   "bangla": "সুস্থ",
+   "english": "Healthy"
+  },
+  {
+   "idx": 391,
+   "canonical_id": "W392",
+   "romanised": "songkromok",
+   "bangla": "সংক্রামক",
+   "english": "Contagious"
+  },
+  {
+   "idx": 392,
+   "canonical_id": "W393",
+   "romanised": "sordi",
+   "bangla": "সর্দি",
+   "english": "Cold"
+  },
+  {
+   "idx": 393,
+   "canonical_id": "W394",
+   "romanised": "stethoscope",
+   "bangla": "স্টেথোস্কোপ",
+   "english": "Stethoscope"
+  },
+  {
+   "idx": 394,
+   "canonical_id": "W395",
+   "romanised": "tablet",
+   "bangla": "ট্যাবলেট",
+   "english": "Tablet"
+  },
+  {
+   "idx": 395,
+   "canonical_id": "W396",
+   "romanised": "thermometer",
+   "bangla": "থার্মোমিটার",
+   "english": "Thermometer"
+  },
+  {
+   "idx": 396,
+   "canonical_id": "W397",
+   "romanised": "tula",
+   "bangla": "তুলা",
+   "english": "Cotton"
+  },
+  {
+   "idx": 397,
+   "canonical_id": "W398",
+   "romanised": "unmad",
+   "bangla": "উন্মাদ",
+   "english": "Mad"
+  },
+  {
+   "idx": 398,
+   "canonical_id": "W399",
+   "romanised": "virus",
+   "bangla": "ভাইরাস",
+   "english": "Virus"
+  },
+  {
+   "idx": 399,
+   "canonical_id": "W400",
+   "romanised": "vitamin",
+   "bangla": "ভিটামিন",
+   "english": "Vitamin"
+  },
+  {
+   "idx": 400,
+   "canonical_id": "W401",
+   "romanised": "xray",
+   "bangla": "এক্সরে",
+   "english": "X-Ray"
+  },
+  {
+   "idx": 401,
+   "canonical_id": "BDSLVW16:asa",
+   "romanised": "asa",
+   "bangla": "আসা",
+   "english": "to come"
+  },
+  {
+   "idx": 402,
+   "canonical_id": "BDSLVW16:bosa",
+   "romanised": "bosa",
+   "bangla": "বসা",
+   "english": "to sit"
+  },
+  {
+   "idx": 403,
+   "canonical_id": "BDSLVW16:darano",
+   "romanised": "darano",
+   "bangla": "দাঁড়ানো",
+   "english": "to stand"
+  },
+  {
+   "idx": 404,
+   "canonical_id": "BDSLVW16:jana",
+   "romanised": "jana",
+   "bangla": "জানা",
+   "english": "to know"
+  },
+  {
+   "idx": 405,
+   "canonical_id": "BDSLVW16:jawa",
+   "romanised": "jawa",
+   "bangla": "যাওয়া",
+   "english": "to go"
+  },
+  {
+   "idx": 406,
+   "canonical_id": "BDSLVW16:kaj",
+   "romanised": "kaj",
+   "bangla": "কাজ",
+   "english": "work / to work"
+  },
+  {
+   "idx": 407,
+   "canonical_id": "BDSLVW16:kata",
+   "romanised": "kata",
+   "bangla": "কাটা",
+   "english": "to cut"
+  },
+  {
+   "idx": 408,
+   "canonical_id": "BDSLVW16:khawa",
+   "romanised": "khawa",
+   "bangla": "খাওয়া",
+   "english": "to eat"
+  },
+  {
+   "idx": 409,
+   "canonical_id": "BDSLVW16:newa_dewa",
+   "romanised": "newa_dewa",
+   "bangla": "নেওয়া / দেওয়া",
+   "english": "to take / to give"
+  },
+  {
+   "idx": 410,
+   "canonical_id": "BDSLVW16:rakha",
+   "romanised": "rakha",
+   "bangla": "রাখা",
+   "english": "to keep / to put"
+  },
+  {
+   "idx": 411,
+   "canonical_id": "BDSLVW16:takano",
+   "romanised": "takano",
+   "bangla": "তাকানো",
+   "english": "to look / to gaze"
+  },
+  {
+   "idx": 412,
+   "canonical_id": "BDSLVW16:utha",
+   "romanised": "utha",
+   "bangla": "ওঠা",
+   "english": "to rise / get up"
+  },
+  {
+   "idx": 413,
+   "canonical_id": "BDSLVW16:vanga",
+   "romanised": "vanga",
+   "bangla": "ভাঙা",
+   "english": "to break"
+  },
+  {
+   "idx": 414,
+   "canonical_id": "BDSLW200:aat",
+   "romanised": "aat",
+   "bangla": "8",
+   "english": "8"
+  },
+  {
+   "idx": 415,
+   "canonical_id": "BDSLW200:abhawa",
+   "romanised": "abhawa",
+   "bangla": "আবহাওয়া",
+   "english": "Weather"
+  },
+  {
+   "idx": 416,
+   "canonical_id": "BDSLW200:ador",
+   "romanised": "ador",
+   "bangla": "আদর",
+   "english": "Care"
+  },
+  {
+   "idx": 417,
+   "canonical_id": "BDSLW200:agun",
+   "romanised": "agun",
+   "bangla": "আগুন",
+   "english": "Fire"
+  },
+  {
+   "idx": 418,
+   "canonical_id": "BDSLW200:akash",
+   "romanised": "akash",
+   "bangla": "আকাশ",
+   "english": "Sky"
+  },
+  {
+   "idx": 419,
+   "canonical_id": "BDSLW200:amader",
+   "romanised": "amader",
+   "bangla": "আমাদের",
+   "english": "Ours"
+  },
+  {
+   "idx": 420,
+   "canonical_id": "BDSLW200:amar",
+   "romanised": "amar",
+   "bangla": "আমার",
+   "english": "My"
+  },
+  {
+   "idx": 421,
+   "canonical_id": "BDSLW200:ami",
+   "romanised": "ami",
+   "bangla": "আমি",
+   "english": "I"
+  },
+  {
+   "idx": 422,
+   "canonical_id": "BDSLW200:amra",
+   "romanised": "amra",
+   "bangla": "আমরা",
+   "english": "We"
+  },
+  {
+   "idx": 423,
+   "canonical_id": "BDSLW200:apnader",
+   "romanised": "apnader",
+   "bangla": "আপনাদের//তোমাদের",
+   "english": "Yours"
+  },
+  {
+   "idx": 424,
+   "canonical_id": "BDSLW200:apnara",
+   "romanised": "apnara",
+   "bangla": "আপনারা/তোমরা",
+   "english": "You (plural)"
+  },
+  {
+   "idx": 425,
+   "canonical_id": "BDSLW200:apni",
+   "romanised": "apni",
+   "bangla": "আপনি/তুমি",
+   "english": "You (singular)"
+  },
+  {
+   "idx": 426,
+   "canonical_id": "BDSLW200:baari",
+   "romanised": "baari",
+   "bangla": "বাড়ি",
+   "english": "House"
+  },
+  {
+   "idx": 427,
+   "canonical_id": "BDSLW200:bagan",
+   "romanised": "bagan",
+   "bangla": "বাগান",
+   "english": "Garden"
+  },
+  {
+   "idx": 428,
+   "canonical_id": "BDSLW200:bah",
+   "romanised": "bah",
+   "bangla": "বাহ",
+   "english": "Wow"
+  },
+  {
+   "idx": 429,
+   "canonical_id": "BDSLW200:bangladesh",
+   "romanised": "bangladesh",
+   "bangla": "বাংলাদেশ",
+   "english": "Bangladesh"
+  },
+  {
+   "idx": 430,
+   "canonical_id": "BDSLW200:batash",
+   "romanised": "batash",
+   "bangla": "বাতাস",
+   "english": "Wind"
+  },
+  {
+   "idx": 431,
+   "canonical_id": "BDSLW200:bhul",
+   "romanised": "bhul",
+   "bangla": "ভুল",
+   "english": "Wrong"
+  },
+  {
+   "idx": 432,
+   "canonical_id": "BDSLW200:boi",
+   "romanised": "boi",
+   "bangla": "বই",
+   "english": "Book"
+  },
+  {
+   "idx": 433,
+   "canonical_id": "BDSLW200:boka",
+   "romanised": "boka",
+   "bangla": "বোকা",
+   "english": "Fool"
+  },
+  {
+   "idx": 434,
+   "canonical_id": "BDSLW200:boro",
+   "romanised": "boro",
+   "bangla": "বড়",
+   "english": "Big"
+  },
+  {
+   "idx": 435,
+   "canonical_id": "BDSLW200:brihospotibar",
+   "romanised": "brihospotibar",
+   "bangla": "বৃহস্পতিবার",
+   "english": "Thursday"
+  },
+  {
+   "idx": 436,
+   "canonical_id": "BDSLW200:bristi",
+   "romanised": "bristi",
+   "bangla": "বৃস্টি",
+   "english": "Rain"
+  },
+  {
+   "idx": 437,
+   "canonical_id": "BDSLW200:budhbar",
+   "romanised": "budhbar",
+   "bangla": "বুধবার",
+   "english": "Wednesday"
+  },
+  {
+   "idx": 438,
+   "canonical_id": "BDSLW200:chabi",
+   "romanised": "chabi",
+   "bangla": "চাবি",
+   "english": "Key"
+  },
+  {
+   "idx": 439,
+   "canonical_id": "BDSLW200:chagol",
+   "romanised": "chagol",
+   "bangla": "ছাগল",
+   "english": "Goat"
+  },
+  {
+   "idx": 440,
+   "canonical_id": "BDSLW200:chalak",
+   "romanised": "chalak",
+   "bangla": "চালাক",
+   "english": "Clever"
+  },
+  {
+   "idx": 441,
+   "canonical_id": "BDSLW200:char",
+   "romanised": "char",
+   "bangla": "4",
+   "english": "4"
+  },
+  {
+   "idx": 442,
+   "canonical_id": "BDSLW200:chesta",
+   "romanised": "chesta",
+   "bangla": "চেস্টা",
+   "english": "Try"
+  },
+  {
+   "idx": 443,
+   "canonical_id": "BDSLW200:chih",
+   "romanised": "chih",
+   "bangla": "ছি",
+   "english": "Shame"
+  },
+  {
+   "idx": 444,
+   "canonical_id": "BDSLW200:chinta",
+   "romanised": "chinta",
+   "bangla": "চিন্তা করা",
+   "english": "Think"
+  },
+  {
+   "idx": 445,
+   "canonical_id": "BDSLW200:choto",
+   "romanised": "choto",
+   "bangla": "ছোট",
+   "english": "Small"
+  },
+  {
+   "idx": 446,
+   "canonical_id": "BDSLW200:choy",
+   "romanised": "choy",
+   "bangla": "6",
+   "english": "6"
+  },
+  {
+   "idx": 447,
+   "canonical_id": "BDSLW200:chup",
+   "romanised": "chup",
+   "bangla": "চুপ",
+   "english": "Shut-up"
+  },
+  {
+   "idx": 448,
+   "canonical_id": "BDSLW200:cricket",
+   "romanised": "cricket",
+   "bangla": "ক্রিকেট",
+   "english": "Cricket"
+  },
+  {
+   "idx": 449,
+   "canonical_id": "BDSLW200:dhoni",
+   "romanised": "dhoni",
+   "bangla": "ধনী",
+   "english": "Rich"
+  },
+  {
+   "idx": 450,
+   "canonical_id": "BDSLW200:dhonnobad",
+   "romanised": "dhonnobad",
+   "bangla": "ধন্যবাদ",
+   "english": "Thanks"
+  },
+  {
+   "idx": 451,
+   "canonical_id": "BDSLW200:dhorjo",
+   "romanised": "dhorjo",
+   "bangla": "ধৈর্য্য",
+   "english": "Patience"
+  },
+  {
+   "idx": 452,
+   "canonical_id": "BDSLW200:din",
+   "romanised": "din",
+   "bangla": "দিন",
+   "english": "Day"
+  },
+  {
+   "idx": 453,
+   "canonical_id": "BDSLW200:diye",
+   "romanised": "diye",
+   "bangla": "দিয়ে",
+   "english": "Via"
+  },
+  {
+   "idx": 454,
+   "canonical_id": "BDSLW200:dorshok",
+   "romanised": "dorshok",
+   "bangla": "দর্শক",
+   "english": "Spectator"
+  },
+  {
+   "idx": 455,
+   "canonical_id": "BDSLW200:dos",
+   "romanised": "dos",
+   "bangla": "10",
+   "english": "10"
+  },
+  {
+   "idx": 456,
+   "canonical_id": "BDSLW200:dosh",
+   "romanised": "dosh",
+   "bangla": "দোষ",
+   "english": "Fault"
+  },
+  {
+   "idx": 457,
+   "canonical_id": "BDSLW200:doya",
+   "romanised": "doya",
+   "bangla": "দয়া",
+   "english": "Please"
+  },
+  {
+   "idx": 458,
+   "canonical_id": "BDSLW200:dui",
+   "romanised": "dui",
+   "bangla": "2",
+   "english": "2"
+  },
+  {
+   "idx": 459,
+   "canonical_id": "BDSLW200:dukkhito",
+   "romanised": "dukkhito",
+   "bangla": "দুঃখিত",
+   "english": "Sorry"
+  },
+  {
+   "idx": 460,
+   "canonical_id": "BDSLW200:dustu",
+   "romanised": "dustu",
+   "bangla": "দুষ্টু",
+   "english": "Naughty"
+  },
+  {
+   "idx": 461,
+   "canonical_id": "BDSLW200:ebong",
+   "romanised": "ebong",
+   "bangla": "এবং",
+   "english": "And"
+  },
+  {
+   "idx": 462,
+   "canonical_id": "BDSLW200:ek",
+   "romanised": "ek",
+   "bangla": "1",
+   "english": "1"
+  },
+  {
+   "idx": 463,
+   "canonical_id": "BDSLW200:ekhane",
+   "romanised": "ekhane",
+   "bangla": "এখানে",
+   "english": "Here"
+  },
+  {
+   "idx": 464,
+   "canonical_id": "BDSLW200:ekhon",
+   "romanised": "ekhon",
+   "bangla": "এখন",
+   "english": "Now"
+  },
+  {
+   "idx": 465,
+   "canonical_id": "BDSLW200:football",
+   "romanised": "football",
+   "bangla": "ফুটবল",
+   "english": "Football"
+  },
+  {
+   "idx": 466,
+   "canonical_id": "BDSLW200:ful",
+   "romanised": "ful",
+   "bangla": "ফুল",
+   "english": "Flower"
+  },
+  {
+   "idx": 467,
+   "canonical_id": "BDSLW200:gach",
+   "romanised": "gach",
+   "bangla": "গাছ",
+   "english": "Tree"
+  },
+  {
+   "idx": 468,
+   "canonical_id": "BDSLW200:glass",
+   "romanised": "glass",
+   "bangla": "গ্লাস",
+   "english": "Glass"
+  },
+  {
+   "idx": 469,
+   "canonical_id": "BDSLW200:gopon",
+   "romanised": "gopon",
+   "bangla": "গোপন",
+   "english": "Secret"
+  },
+  {
+   "idx": 470,
+   "canonical_id": "BDSLW200:gorib",
+   "romanised": "gorib",
+   "bangla": "গরিব",
+   "english": "Poor"
+  },
+  {
+   "idx": 471,
+   "canonical_id": "BDSLW200:goru",
+   "romanised": "goru",
+   "bangla": "গরু",
+   "english": "Cow"
+  },
+  {
+   "idx": 472,
+   "canonical_id": "BDSLW200:hash",
+   "romanised": "hash",
+   "bangla": "হাঁস",
+   "english": "Duck"
+  },
+  {
+   "idx": 473,
+   "canonical_id": "BDSLW200:hata",
+   "romanised": "hata",
+   "bangla": "হাঁটা",
+   "english": "Walk"
+  },
+  {
+   "idx": 474,
+   "canonical_id": "BDSLW200:icecream",
+   "romanised": "icecream",
+   "bangla": "আইসক্রিম",
+   "english": "Icecream"
+  },
+  {
+   "idx": 475,
+   "canonical_id": "BDSLW200:jiggasha",
+   "romanised": "jiggasha",
+   "bangla": "জিজ্ঞাসা",
+   "english": "Ask"
+  },
+  {
+   "idx": 476,
+   "canonical_id": "BDSLW200:jodi",
+   "romanised": "jodi",
+   "bangla": "যদি",
+   "english": "If"
+  },
+  {
+   "idx": 477,
+   "canonical_id": "BDSLW200:jokhon",
+   "romanised": "jokhon",
+   "bangla": "যখন",
+   "english": "When"
+  },
+  {
+   "idx": 478,
+   "canonical_id": "BDSLW200:kanna",
+   "romanised": "kanna",
+   "bangla": "কান্না",
+   "english": "Cry"
+  },
+  {
+   "idx": 479,
+   "canonical_id": "BDSLW200:ke",
+   "romanised": "ke",
+   "bangla": "কে",
+   "english": "Who"
+  },
+  {
+   "idx": 480,
+   "canonical_id": "BDSLW200:kharap",
+   "romanised": "kharap",
+   "bangla": "খারাপ",
+   "english": "Bad"
+  },
+  {
+   "idx": 481,
+   "canonical_id": "BDSLW200:khela",
+   "romanised": "khela",
+   "bangla": "খেলা",
+   "english": "Play/sport"
+  },
+  {
+   "idx": 482,
+   "canonical_id": "BDSLW200:khelowar",
+   "romanised": "khelowar",
+   "bangla": "খেলোয়াড়",
+   "english": "Player"
+  },
+  {
+   "idx": 483,
+   "canonical_id": "BDSLW200:khoj",
+   "romanised": "khoj",
+   "bangla": "খোঁজ",
+   "english": "Search"
+  },
+  {
+   "idx": 484,
+   "canonical_id": "BDSLW200:khushi",
+   "romanised": "khushi",
+   "bangla": "খুশি",
+   "english": "Happy"
+  },
+  {
+   "idx": 485,
+   "canonical_id": "BDSLW200:ki",
+   "romanised": "ki",
+   "bangla": "কী",
+   "english": "What"
+  },
+  {
+   "idx": 486,
+   "canonical_id": "BDSLW200:kintu",
+   "romanised": "kintu",
+   "bangla": "কিন্তু",
+   "english": "But"
+  },
+  {
+   "idx": 487,
+   "canonical_id": "BDSLW200:kothay",
+   "romanised": "kothay",
+   "bangla": "কোথায়",
+   "english": "Where"
+  },
+  {
+   "idx": 488,
+   "canonical_id": "BDSLW200:kukur",
+   "romanised": "kukur",
+   "bangla": "কুকুর",
+   "english": "Dog"
+  },
+  {
+   "idx": 489,
+   "canonical_id": "BDSLW200:lekha",
+   "romanised": "lekha",
+   "bangla": "লেখা",
+   "english": "Write"
+  },
+  {
+   "idx": 490,
+   "canonical_id": "BDSLW200:lojja",
+   "romanised": "lojja",
+   "bangla": "লজ্জা",
+   "english": "Shy"
+  },
+  {
+   "idx": 491,
+   "canonical_id": "BDSLW200:mongolbar",
+   "romanised": "mongolbar",
+   "bangla": "মঙ্গলবার",
+   "english": "Tuesday"
+  },
+  {
+   "idx": 492,
+   "canonical_id": "BDSLW200:mosha",
+   "romanised": "mosha",
+   "bangla": "মশা",
+   "english": "Mosquitoes"
+  },
+  {
+   "idx": 493,
+   "canonical_id": "BDSLW200:murgi",
+   "romanised": "murgi",
+   "bangla": "মুরগী",
+   "english": "Hen"
+  },
+  {
+   "idx": 494,
+   "canonical_id": "BDSLW200:nana",
+   "romanised": "nana",
+   "bangla": "নানা/দাদা",
+   "english": "Grandfather"
+  },
+  {
+   "idx": 495,
+   "canonical_id": "BDSLW200:nani",
+   "romanised": "nani",
+   "bangla": "নাানী/দাদী",
+   "english": "Grandmother"
+  },
+  {
+   "idx": 496,
+   "canonical_id": "BDSLW200:nije",
+   "romanised": "nije",
+   "bangla": "নিজে",
+   "english": "Self"
+  },
+  {
+   "idx": 497,
+   "canonical_id": "BDSLW200:nischit",
+   "romanised": "nischit",
+   "bangla": "নিশ্চিত",
+   "english": "Certain"
+  },
+  {
+   "idx": 498,
+   "canonical_id": "BDSLW200:nodi",
+   "romanised": "nodi",
+   "bangla": "নদী",
+   "english": "River"
+  },
+  {
+   "idx": 499,
+   "canonical_id": "BDSLW200:noy",
+   "romanised": "noy",
+   "bangla": "9",
+   "english": "9"
+  },
+  {
+   "idx": 500,
+   "canonical_id": "BDSLW200:olosh",
+   "romanised": "olosh",
+   "bangla": "অলস",
+   "english": "Lazy"
+  },
+  {
+   "idx": 501,
+   "canonical_id": "BDSLW200:onno",
+   "romanised": "onno",
+   "bangla": "অন্য",
+   "english": "Other"
+  },
+  {
+   "idx": 502,
+   "canonical_id": "BDSLW200:onumoti",
+   "romanised": "onumoti",
+   "bangla": "অনুমতি",
+   "english": "Permission"
+  },
+  {
+   "idx": 503,
+   "canonical_id": "BDSLW200:opoman",
+   "romanised": "opoman",
+   "bangla": "অপমান",
+   "english": "Insult"
+  },
+  {
+   "idx": 504,
+   "canonical_id": "BDSLW200:osubidha",
+   "romanised": "osubidha",
+   "bangla": "অসুবিধা",
+   "english": "Drawback"
+  },
+  {
+   "idx": 505,
+   "canonical_id": "BDSLW200:ovvash",
+   "romanised": "ovvash",
+   "bangla": "অভ্যাষ",
+   "english": "Habit"
+  },
+  {
+   "idx": 506,
+   "canonical_id": "BDSLW200:pach",
+   "romanised": "pach",
+   "bangla": "5",
+   "english": "5"
+  },
+  {
+   "idx": 507,
+   "canonical_id": "BDSLW200:pakhi",
+   "romanised": "pakhi",
+   "bangla": "পাখি",
+   "english": "Bird"
+  },
+  {
+   "idx": 508,
+   "canonical_id": "BDSLW200:pochondo",
+   "romanised": "pochondo",
+   "bangla": "পছন্দ",
+   "english": "Like"
+  },
+  {
+   "idx": 509,
+   "canonical_id": "BDSLW200:pora",
+   "romanised": "pora",
+   "bangla": "পড়া",
+   "english": "Read"
+  },
+  {
+   "idx": 510,
+   "canonical_id": "BDSLW200:poriskar",
+   "romanised": "poriskar",
+   "bangla": "পরিস্কার",
+   "english": "Clean"
+  },
+  {
+   "idx": 511,
+   "canonical_id": "BDSLW200:porisrom",
+   "romanised": "porisrom",
+   "bangla": "পরিশ্রম",
+   "english": "Toil"
+  },
+  {
+   "idx": 512,
+   "canonical_id": "BDSLW200:prosno",
+   "romanised": "prosno",
+   "bangla": "প্রশ্ন",
+   "english": "Question"
+  },
+  {
+   "idx": 513,
+   "canonical_id": "BDSLW200:protibondhi",
+   "romanised": "protibondhi",
+   "bangla": "প্রতিবন্ধী",
+   "english": "Handicapped"
+  },
+  {
+   "idx": 514,
+   "canonical_id": "BDSLW200:protigga",
+   "romanised": "protigga",
+   "bangla": "প্রতিজ্ঞা",
+   "english": "Promise"
+  },
+  {
+   "idx": 515,
+   "canonical_id": "BDSLW200:protijogita",
+   "romanised": "protijogita",
+   "bangla": "প্রতিযোগিতা",
+   "english": "Competition"
+  },
+  {
+   "idx": 516,
+   "canonical_id": "BDSLW200:purush",
+   "romanised": "purush",
+   "bangla": "পুরুষ",
+   "english": "Men"
+  },
+  {
+   "idx": 517,
+   "canonical_id": "BDSLW200:raag",
+   "romanised": "raag",
+   "bangla": "রাগ",
+   "english": "Angry"
+  },
+  {
+   "idx": 518,
+   "canonical_id": "BDSLW200:raat",
+   "romanised": "raat",
+   "bangla": "রাত",
+   "english": "Night"
+  },
+  {
+   "idx": 519,
+   "canonical_id": "BDSLW200:robibar",
+   "romanised": "robibar",
+   "bangla": "রবিবার",
+   "english": "Sunday"
+  },
+  {
+   "idx": 520,
+   "canonical_id": "BDSLW200:saat",
+   "romanised": "saat",
+   "bangla": "7",
+   "english": "7"
+  },
+  {
+   "idx": 521,
+   "canonical_id": "BDSLW200:sahajjo",
+   "romanised": "sahajjo",
+   "bangla": "সাহায্য",
+   "english": "Help"
+  },
+  {
+   "idx": 522,
+   "canonical_id": "BDSLW200:school",
+   "romanised": "school",
+   "bangla": "স্কুল",
+   "english": "School"
+  },
+  {
+   "idx": 523,
+   "canonical_id": "BDSLW200:se",
+   "romanised": "se",
+   "bangla": "সে",
+   "english": "He"
+  },
+  {
+   "idx": 524,
+   "canonical_id": "BDSLW200:shami",
+   "romanised": "shami",
+   "bangla": "স্বামী",
+   "english": "Husband"
+  },
+  {
+   "idx": 525,
+   "canonical_id": "BDSLW200:shanti",
+   "romanised": "shanti",
+   "bangla": "শান্তি",
+   "english": "Peace"
+  },
+  {
+   "idx": 526,
+   "canonical_id": "BDSLW200:sharee",
+   "romanised": "sharee",
+   "bangla": "শাড়ী",
+   "english": "Sharee"
+  },
+  {
+   "idx": 527,
+   "canonical_id": "BDSLW200:shikkhito",
+   "romanised": "shikkhito",
+   "bangla": "শিক্ষিত",
+   "english": "Educated"
+  },
+  {
+   "idx": 528,
+   "canonical_id": "BDSLW200:shikkhok",
+   "romanised": "shikkhok",
+   "bangla": "শিক্ষক",
+   "english": "Teacher"
+  },
+  {
+   "idx": 529,
+   "canonical_id": "BDSLW200:shunno",
+   "romanised": "shunno",
+   "bangla": "0",
+   "english": "0"
+  },
+  {
+   "idx": 530,
+   "canonical_id": "BDSLW200:soktishali",
+   "romanised": "soktishali",
+   "bangla": "শক্তিশালী",
+   "english": "Strong"
+  },
+  {
+   "idx": 531,
+   "canonical_id": "BDSLW200:sombar",
+   "romanised": "sombar",
+   "bangla": "সোমবার",
+   "english": "Monday"
+  },
+  {
+   "idx": 532,
+   "canonical_id": "BDSLW200:somoy",
+   "romanised": "somoy",
+   "bangla": "সময়",
+   "english": "Time"
+  },
+  {
+   "idx": 533,
+   "canonical_id": "BDSLW200:somudro",
+   "romanised": "somudro",
+   "bangla": "সমুদ্র",
+   "english": "Ocean"
+  },
+  {
+   "idx": 534,
+   "canonical_id": "BDSLW200:sonibar",
+   "romanised": "sonibar",
+   "bangla": "শনিবার",
+   "english": "Saturday"
+  },
+  {
+   "idx": 535,
+   "canonical_id": "BDSLW200:sotto",
+   "romanised": "sotto",
+   "bangla": "সত্য",
+   "english": "truth"
+  },
+  {
+   "idx": 536,
+   "canonical_id": "BDSLW200:sroddha",
+   "romanised": "sroddha",
+   "bangla": "শ্রদ্ধা",
+   "english": "Respect"
+  },
+  {
+   "idx": 537,
+   "canonical_id": "BDSLW200:subidha",
+   "romanised": "subidha",
+   "bangla": "সুবিধা",
+   "english": "Benifit"
+  },
+  {
+   "idx": 538,
+   "canonical_id": "BDSLW200:sukrobar",
+   "romanised": "sukrobar",
+   "bangla": "শুক্রবার",
+   "english": "Friday"
+  },
+  {
+   "idx": 539,
+   "canonical_id": "BDSLW200:surjo",
+   "romanised": "surjo",
+   "bangla": "সূর্য",
+   "english": "Sun"
+  },
+  {
+   "idx": 540,
+   "canonical_id": "BDSLW200:tader",
+   "romanised": "tader",
+   "bangla": "তাদের",
+   "english": "Theirs"
+  },
+  {
+   "idx": 541,
+   "canonical_id": "BDSLW200:tara",
+   "romanised": "tara",
+   "bangla": "তারা",
+   "english": "Them"
+  },
+  {
+   "idx": 542,
+   "canonical_id": "BDSLW200:taratari",
+   "romanised": "taratari",
+   "bangla": "তাড়াতাড়ি",
+   "english": "Quick"
+  },
+  {
+   "idx": 543,
+   "canonical_id": "BDSLW200:theke",
+   "romanised": "theke",
+   "bangla": "থেকে",
+   "english": "From"
+  },
+  {
+   "idx": 544,
+   "canonical_id": "BDSLW200:tin",
+   "romanised": "tin",
+   "bangla": "3",
+   "english": "3"
+  },
+  {
+   "idx": 545,
+   "canonical_id": "BDSLW200:tokhon",
+   "romanised": "tokhon",
+   "bangla": "তখন",
+   "english": "Then"
+  },
+  {
+   "idx": 546,
+   "canonical_id": "BDSLW200:upodesh",
+   "romanised": "upodesh",
+   "bangla": "উপদেশ",
+   "english": "Advice"
+  },
+  {
+   "idx": 547,
+   "canonical_id": "BDSLW200:uttor",
+   "romanised": "uttor",
+   "bangla": "উত্তর",
+   "english": "Answer"
+  },
+  {
+   "idx": 548,
+   "canonical_id": "BDSLW200:uvoy",
+   "romanised": "uvoy",
+   "bangla": "উভয়",
+   "english": "Both"
+  },
+  {
+   "idx": 549,
+   "canonical_id": "BDSLW200:valobasha",
+   "romanised": "valobasha",
+   "bangla": "ভালবাসা",
+   "english": "Love"
+  }
+ ]
+}

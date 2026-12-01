@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Checkpoints (D12: never committed)
+assets/checkpoints/
+*.pt
+*.pth
+
+# Run artifacts (logs, caches, snapshots)
+runs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/

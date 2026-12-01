@@ -1,0 +1,316 @@
+{
+ "source": {
+  "facts_md": "F:\\BDSL\\kaggle_outputs\\BDSL_model_run_facts.md",
+  "section": "8. 38-word health vocabulary",
+  "note": "hand-picked vocabulary (facts md: not thesis-approved); closed-set test top-1 94.4% / top-5 99.0% on n=1020 clips",
+  "generated_by": "scripts/build_assets.py"
+ },
+ "name": "demo38",
+ "n": 38,
+ "words": [
+  {
+   "idx": 0,
+   "canonical_id": "W001",
+   "romanised": "baba_abba",
+   "bangla": "বাবা/আব্বা",
+   "english": "Father",
+   "n_test": 68
+  },
+  {
+   "idx": 19,
+   "canonical_id": "W020",
+   "romanised": "maa",
+   "bangla": "মা",
+   "english": "Mother",
+   "n_test": 70
+  },
+  {
+   "idx": 350,
+   "canonical_id": "W351",
+   "romanised": "aids",
+   "bangla": "এইডস",
+   "english": "AIDS",
+   "n_test": 75
+  },
+  {
+   "idx": 354,
+   "canonical_id": "W355",
+   "romanised": "chikissha",
+   "bangla": "চিকিৎসা",
+   "english": "Treatment",
+   "n_test": 50
+  },
+  {
+   "idx": 357,
+   "canonical_id": "W358",
+   "romanised": "doctor",
+   "bangla": "ডক্টর",
+   "english": "Doctor",
+   "n_test": 69
+  },
+  {
+   "idx": 359,
+   "canonical_id": "W360",
+   "romanised": "durbol",
+   "bangla": "দুর্বল",
+   "english": "Weak",
+   "n_test": 68
+  },
+  {
+   "idx": 364,
+   "canonical_id": "W365",
+   "romanised": "hospital",
+   "bangla": "হাসপাতাল",
+   "english": "Hospital",
+   "n_test": 31
+  },
+  {
+   "idx": 365,
+   "canonical_id": "W366",
+   "romanised": "hridrog",
+   "bangla": "হৃদরোগ",
+   "english": "Cardiac Disease",
+   "n_test": 32
+  },
+  {
+   "idx": 370,
+   "canonical_id": "W371",
+   "romanised": "jor",
+   "bangla": "জ্বর",
+   "english": "Fever",
+   "n_test": 32
+  },
+  {
+   "idx": 371,
+   "canonical_id": "W372",
+   "romanised": "kashi",
+   "bangla": "কাশি",
+   "english": "Cough",
+   "n_test": 32
+  },
+  {
+   "idx": 372,
+   "canonical_id": "W373",
+   "romanised": "khoto",
+   "bangla": "ক্ষত",
+   "english": "Injury",
+   "n_test": 30
+  },
+  {
+   "idx": 375,
+   "canonical_id": "W376",
+   "romanised": "matha_betha",
+   "bangla": "মাথা ব্যথা",
+   "english": "Headache",
+   "n_test": 32
+  },
+  {
+   "idx": 378,
+   "canonical_id": "W379",
+   "romanised": "niramoy",
+   "bangla": "নিরাময়",
+   "english": "Heal",
+   "n_test": 30
+  },
+  {
+   "idx": 379,
+   "canonical_id": "W380",
+   "romanised": "nurse",
+   "bangla": "নার্স",
+   "english": "Nurse",
+   "n_test": 32
+  },
+  {
+   "idx": 386,
+   "canonical_id": "W387",
+   "romanised": "oshustho",
+   "bangla": "অসুস্থ",
+   "english": "Sick",
+   "n_test": 30
+  },
+  {
+   "idx": 388,
+   "canonical_id": "W389",
+   "romanised": "ousod",
+   "bangla": "ঔষধ",
+   "english": "Medicine",
+   "n_test": 31
+  },
+  {
+   "idx": 390,
+   "canonical_id": "W391",
+   "romanised": "shustho",
+   "bangla": "সুস্থ",
+   "english": "Healthy",
+   "n_test": 31
+  },
+  {
+   "idx": 393,
+   "canonical_id": "W394",
+   "romanised": "stethoscope",
+   "bangla": "স্টেথোস্কোপ",
+   "english": "Stethoscope",
+   "n_test": 29
+  },
+  {
+   "idx": 401,
+   "canonical_id": "BDSLVW16:asa",
+   "romanised": "asa",
+   "bangla": "আসা",
+   "english": "to come",
+   "n_test": 23
+  },
+  {
+   "idx": 402,
+   "canonical_id": "BDSLVW16:bosa",
+   "romanised": "bosa",
+   "bangla": "বসা",
+   "english": "to sit",
+   "n_test": 22
+  },
+  {
+   "idx": 403,
+   "canonical_id": "BDSLVW16:darano",
+   "romanised": "darano",
+   "bangla": "দাঁড়ানো",
+   "english": "to stand",
+   "n_test": 37
+  },
+  {
+   "idx": 405,
+   "canonical_id": "BDSLVW16:jawa",
+   "romanised": "jawa",
+   "bangla": "যাওয়া",
+   "english": "to go",
+   "n_test": 19
+  },
+  {
+   "idx": 408,
+   "canonical_id": "BDSLVW16:khawa",
+   "romanised": "khawa",
+   "bangla": "খাওয়া",
+   "english": "to eat",
+   "n_test": 52
+  },
+  {
+   "idx": 421,
+   "canonical_id": "BDSLW200:ami",
+   "romanised": "ami",
+   "bangla": "আমি",
+   "english": "I",
+   "n_test": 2
+  },
+  {
+   "idx": 425,
+   "canonical_id": "BDSLW200:apni",
+   "romanised": "apni",
+   "bangla": "আপনি/তুমি",
+   "english": "You (singular)",
+   "n_test": 2
+  },
+  {
+   "idx": 450,
+   "canonical_id": "BDSLW200:dhonnobad",
+   "romanised": "dhonnobad",
+   "bangla": "ধন্যবাদ",
+   "english": "Thanks",
+   "n_test": 2
+  },
+  {
+   "idx": 457,
+   "canonical_id": "BDSLW200:doya",
+   "romanised": "doya",
+   "bangla": "দয়া",
+   "english": "Please",
+   "n_test": 2
+  },
+  {
+   "idx": 459,
+   "canonical_id": "BDSLW200:dukkhito",
+   "romanised": "dukkhito",
+   "bangla": "দুঃখিত",
+   "english": "Sorry",
+   "n_test": 2
+  },
+  {
+   "idx": 463,
+   "canonical_id": "BDSLW200:ekhane",
+   "romanised": "ekhane",
+   "bangla": "এখানে",
+   "english": "Here",
+   "n_test": 2
+  },
+  {
+   "idx": 464,
+   "canonical_id": "BDSLW200:ekhon",
+   "romanised": "ekhon",
+   "bangla": "এখন",
+   "english": "Now",
+   "n_test": 2
+  },
+  {
+   "idx": 479,
+   "canonical_id": "BDSLW200:ke",
+   "romanised": "ke",
+   "bangla": "কে",
+   "english": "Who",
+   "n_test": 2
+  },
+  {
+   "idx": 480,
+   "canonical_id": "BDSLW200:kharap",
+   "romanised": "kharap",
+   "bangla": "খারাপ",
+   "english": "Bad",
+   "n_test": 2
+  },
+  {
+   "idx": 485,
+   "canonical_id": "BDSLW200:ki",
+   "romanised": "ki",
+   "bangla": "কী",
+   "english": "What",
+   "n_test": 2
+  },
+  {
+   "idx": 487,
+   "canonical_id": "BDSLW200:kothay",
+   "romanised": "kothay",
+   "bangla": "কোথায়",
+   "english": "Where",
+   "n_test": 2
+  },
+  {
+   "idx": 489,
+   "canonical_id": "BDSLW200:lekha",
+   "romanised": "lekha",
+   "bangla": "লেখা",
+   "english": "Write",
+   "n_test": 36
+  },
+  {
+   "idx": 509,
+   "canonical_id": "BDSLW200:pora",
+   "romanised": "pora",
+   "bangla": "পড়া",
+   "english": "Read",
+   "n_test": 33
+  },
+  {
+   "idx": 521,
+   "canonical_id": "BDSLW200:sahajjo",
+   "romanised": "sahajjo",
+   "bangla": "সাহায্য",
+   "english": "Help",
+   "n_test": 2
+  },
+  {
+   "idx": 523,
+   "canonical_id": "BDSLW200:se",
+   "romanised": "se",
+   "bangla": "সে",
+   "english": "He",
+   "n_test": 2
+  }
+ ]
+}

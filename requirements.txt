@@ -1,0 +1,14 @@
+# Pinned environment (measured 2026-12-02 with
+#   C:\Users\rifat\AppData\Local\Python\pythoncore-3.14-64\python.exe -m pip list
+# i.e. the interpreter behind both F:\BDSL\.venv and the demo .venv created with
+# --system-site-packages).  Do not change without recording a decision in docs/DECISIONS.md.
+torch==2.13.0
+torchvision==0.28.0
+numpy==2.5.0
+mediapipe==1.0.0
+opencv-python==5.0.0.93
+pandas==3.0.3
+PyYAML==6.0.3
+scikit-learn==1.9.0
+scipy==1.18.0
+pytest==9.1.1

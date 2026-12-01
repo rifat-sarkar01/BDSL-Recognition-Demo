@@ -1,0 +1,60 @@
+source:
+  webcam_index: 0
+  target_fps: 30
+  width: 640
+  height: 480
+  mirror_preview: true          # preview only; landmarks use the raw frame
+
+landmarks:
+  # copy the exact MediaPipe API/params from the original extraction script [VERIFY]
+  api: "same_as_extraction"
+  frame_skip: 1                 # raise only if FPS gate fails, then re-run parity
+
+segmenter:
+  mode: gated                   # gated | sliding
+  on_hold_s: 0.15               # CAL
+  off_hold_s: 0.50              # CAL
+  min_len_s: 0.40               # CAL
+  max_len_s: 4.00               # CAL
+  pre_pad_s: 0.20               # CAL
+  post_pad_s: 0.20              # CAL
+  y_rest: 0.80                  # CAL: wrist y (shoulder-width units, y down) below which hands count as resting
+  v_move: 0.50                  # CAL: smoothed wrist speed (shoulder-widths per second)
+  speed_ema: 0.5                # CAL
+  sliding: {window_s: 1.8, stride_s: 0.3, dedupe_s: 1.0}
+
+tensor:
+  length: 128
+  align: front
+  resample_to_fps: null         # null = native; M2 compares native vs 30 fps and picks one
+
+models:
+  a: {name: gcn_joint, ckpt: assets/checkpoints/gcn_joint.pt}
+  b: {name: gcn_fused, ckpt: assets/checkpoints/gcn_fused.pt}
+  torch_threads: 2
+  flip_tta: false
+
+words:
+  tau: 0.35                     # CAL on val: min ensemble top-1 prob to be "accepted"
+  margin: 0.10                  # CAL on val: min top1-top2 margin
+  dedupe_s: 1.0
+  commit_idle_s: 2.0
+  vocab_preset: all             # all | demo38
+
+llm:
+  provider_order: [anthropic, gemini, rule]
+  anthropic: {model: claude-haiku-5-5}
+  gemini:    {model: gemini-flash-latest}   # [VERIFY] exact model id when keys are set up
+  timeout_s: 5
+  retries: 1
+  temperature: 0
+  use_candidates: true          # send top-3 per word
+
+tts:
+  backend_order: [gtts, mms]
+  mms_model: facebook/mms-tts-ben
+  cache_dir: runs/tts_cache
+
+logging:
+  runs_dir: runs
+  save_frames: false            # must stay false (D11)
