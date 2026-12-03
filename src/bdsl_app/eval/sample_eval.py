@@ -34,7 +34,7 @@ from sklearn.metrics import f1_score
 
 from ..config import REPO_ROOT, get_cfg, load_config
 from ..models.defs.flip import flip_144
-from ..models.registry import EXPECTED_PARAMS, load_models, predict_probs
+from ..models.registry import EXPECTED_PARAMS, load_models, predict_probs, resolve_ckpt_path
 
 DEFAULT_BDSL_ROOT = Path(r"F:\BDSL")
 THESIS_DEMO = REPO_ROOT.parent / "thesis_docs" / "demo"
@@ -127,6 +127,27 @@ BDSL_MASTER = DEFAULT_BDSL_ROOT / "phase4" / "master_index.csv"
 TUNED_RUNS = DEFAULT_BDSL_ROOT / "kaggle_outputs" / "tuned_outputs" / "runs"
 
 
+def preflight(cfg: dict[str, Any]) -> None:
+    """Fail early with the full list of missing private inputs (no tracebacks)."""
+    missing: list[str] = []
+    for key in ("models.a", "models.b"):
+        p = resolve_ckpt_path(cfg, f"{key}.ckpt")
+        if not p.exists():
+            missing.append(f"checkpoint {p}  (weights not published - see models/README.md)")
+    if not BDSL_MASTER.exists():
+        missing.append(f"{BDSL_MASTER}  (Phase 4 corpus - see data/README.md)")
+    if not BDSL_TENSORS.is_dir():
+        missing.append(f"{BDSL_TENSORS}/  (Phase 4 tensors - see data/README.md)")
+    for name in ("gcn_joint", "gcn_fused"):
+        p = TUNED_RUNS / f"{name}_tuned_seed42" / "metrics.json"
+        if not p.exists():
+            missing.append(f"{p}  (full-set reference metrics, author's machine)")
+    if missing:
+        raise SystemExit(
+            "sample_eval: missing prerequisites for the M0 gate:\n  - "
+            + "\n  - ".join(missing))
+
+
 def reference_metrics(name: str) -> dict[str, Any]:
     """Full-set numbers from the tuned run's metrics.json (Kaggle basis)."""
     path = TUNED_RUNS / f"{name}_tuned_seed42" / "metrics.json"
@@ -151,6 +172,7 @@ def main() -> int:
     args = ap.parse_args()
 
     cfg = load_config(args.config)
+    preflight(cfg)
     torch.set_num_threads(int(get_cfg(cfg, "models.torch_threads", 2)))
     t_len = int(get_cfg(cfg, "tensor.length", 128))
 
@@ -268,6 +290,11 @@ def write_table(results: dict[str, Any]) -> None:
         "them exactly like the training-time `realign_corpus` fix (tuned runs `realign: true`).",
         "",
     ]
+    # The thesis demo table lives outside this repo; only write it when that
+    # documentation tree exists (never create thesis_docs/ inside a fresh clone).
+    if not THESIS_DEMO.exists():
+        print(f"note: {THESIS_DEMO} not found - markdown table skipped (JSON kept above)")
+        return
     out = THESIS_DEMO / "tables" / "m0_checkpoint_eval.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines), encoding="utf-8")
