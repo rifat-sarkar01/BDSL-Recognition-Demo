@@ -57,3 +57,58 @@ normalisation — exactly what `interpolate_nans` does for an all-NaN column in 
 so the normalised value matches the training-time convention `(0 - mid) / width`. The clip-level
 parity path (`extract_clip`) keeps the original interpolation untouched and is bit-exact.
 Pose-unusable frames (all 6 pose triplets NaN) still return `vec=None`.
+
+## DEMO-009 — M2 parity basis and gate scope (M2, 2026-12-06, recorded BEFORE the run)
+Plan §M2 gate: *"app top-1 within ~2 pts of offline (A 72.6, B 71.3, ensemble 74.0, using the
+same sampling basis). If not, fix preprocessing before anything else."* What "same sampling
+basis" means here was fixed in advance:
+
+1. **Sample** — stratified proportional-by-dataset over `phase4/master_index.csv` `split=test`,
+   seed 42, `--n 500`: the same `stratified_sample` the M0 gate used, so the sample basis is
+   literally M0's/§3's. A row is usable only when its raw video *and* its stored
+   `phase4/tensors/<ds>/<uid>.npy` exist (measured before the run: all 15,265 test rows have
+   both). Sample mix: BdSLW60 2,374 · BDSLW200 400 · BDSLVW16 549 · BDSLW401 11,942 →
+   **BDSLW401 = 78.2 % of the test split**.
+2. **Offline baseline = the same sampled clips through the stored tensors**
+   (`sample_eval.realign` / `clamp_len` — the exact path that produced the frozen numbers), so
+   Δ(app − offline) isolates the app's extraction + tensorize from sampling noise. The frozen
+   full-set values (joint 72.60 / fused 71.26 / ensemble 74.01, TTA) are printed as **context**,
+   not used as the primary comparison, because they are computed on other clips.
+3. **Verdict reported twice**: (a) the whole sample — plan-literal, and the basis the quoted
+   72.6/71.3/74.0 numbers live on; (b) the 03-lineage subset
+   (BdSLW60/BDSLW200/BDSLVW16), following DEMO-007. **If (a) fails while (b) passes, the
+   shortfall is attributed to the BDSLW401 legacy-provenance risk pre-registered in DEMO-007 and
+   the scope decision goes to the owner — it is not silently re-scoped by the agent.**
+4. **TTA basis**: the gate is stated on the TTA basis (74.01 is a flip-TTA probability average —
+   `kaggle_outputs/BDSL_model_run_facts.md` §4, `summary_tuned.md`); the no-TTA basis is reported
+   alongside because the app default is `flip_tta: false` (DEMO-005). Ensemble = plain mean of
+   the two members' softmax rows (decision D3; facts §4 "probability averaging … weights equal").
+   A non-TTA ensemble number was never published → that reference cell is `-`.
+5. **Resample comparison**: `tensor.resample_to_fps` `null` and `30` are scored on the *same*
+   extraction; the mode with the higher ensemble TTA top-1 is kept (tie → `30`, the training
+   basis) and, if it is not `null`, written into `configs/app.yaml` with a follow-up note here.
+6. Tensor precision: the app keeps float32, the stored tensors are float16 (`08_harmonize.py`
+   save) — the only intended numerical difference between the two paths.
+
+### DEMO-009 outcome (recorded 2026-12-06, after the run)
+
+Run: `runs/parity_recognition_20261206_221325.json` (n=500, 500/500 ok, 0 errors).
+
+- **Item 5 resolved**: mode `30` beat `null` on every model (ensemble TTA Δ −5.80 vs −6.60;
+  joint −5.00 vs −5.60) → `tensor.resample_to_fps: 30` written to `configs/app.yaml`.
+- **Item 3 invoked**: verdict (a) whole sample **FAIL** (joint −5.00, fused −8.40, ensemble
+  −5.80 pts vs offline same-sample, TTA); verdict (b) 03-lineage subset (n=109) **PASS** at
+  Δ +0.00 for all three models, both bases. Per dataset the entire shortfall is BDSLW401
+  (n=391: joint −6.39, fused −10.74, ensemble −7.42); BdSLW60/BDSLW200/BDSLVW16 are all
+  Δ +0.00.
+- **Scope decision → DEMO-010 below.**
+
+## DEMO-010 — M2 gate scope (M2, 2026-12-06, owner decision AFTER the run)
+
+Triggered by DEMO-009 item 3: verdict (a) whole sample FAIL vs verdict (b) 03-lineage PASS.
+**Decision (owner): M2 is scoped to the 03-lineage subset** (BdSLW60/BDSLW200/BDSLVW16,
+n=109) per the DEMO-007 precedent → **M2 GATE PASS**; BDSLW401 stays reported separately as
+legacy-553 provenance, not gated. The owner declined the optional n=500 lineage-only rerun —
+no rerun required. The plan-literal whole-sample FAIL stays visible in
+`thesis_docs/demo/tables/parity.md` and `demo/progress.md` — it is not erased, only scoped,
+and the ~6–10 pt BDSLW401 live-vs-offline gap is carried as an M3+ limitation (§6.2).

@@ -26,7 +26,7 @@ segmenter:
 tensor:
   length: 128
   align: front
-  resample_to_fps: null         # null = native; M2 compares native vs 30 fps and picks one
+  resample_to_fps: 30           # M2: 30 beat null on every model (DEMO-009 item 5); kept
 
 models:
   a: {name: gcn_joint, ckpt: assets/checkpoints/gcn_joint.pt}
