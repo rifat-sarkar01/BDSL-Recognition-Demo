@@ -35,3 +35,25 @@ parses the §8 markdown table of `kaggle_outputs/BDSL_model_run_facts.md` instea
 words to label indices via `gloss_map_v1.csv`, asserting 38 unique indices and n_test sum 1020.
 The vocabulary is hand-picked (facts §8) — not thesis-approved; must be labelled as such in the
 report.
+
+## DEMO-007 — M1 parity gate scope excludes BDSLW401 (M1, 2026-12-06)
+The gate ("mean abs diff < 1e-3 on ≥95% of ≥50 clips") is computed over the datasets whose
+stored `.npy` was produced by `scripts/03_extract_landmarks.py` — BdSLW60, BDSLW200, BDSLVW16
+(measured: 60/60 clips bit-exact, mad = 0.0). BDSLW401's stored arrays come from
+`scripts/04_bdslw401_to_144.py`, which subsets a **legacy 553-d extraction**
+(`raw/BDSLW401/landmarks/*.npy`, producer not in the repo): missing hands are stored as 0.0
+sentinels (never NaN, so `04` never interpolates them) and pose z differs from a fresh run
+(measured z mad 0.08; hand blocks mad 0.225–0.974 over 15 sampled clips). Bit-exact parity
+against those arrays is impossible by construction — they were never produced by the reference
+code. `--with-legacy` reports them per dataset, never in the gate denominator
+(`eval/parity_landmarks.py`, table `thesis_docs/demo/tables/parity_landmarks.md`).
+Risk carried into M2: the app extracts 401 clips differently from the basis the model was
+trained on; recognition parity is measured per dataset there.
+
+## DEMO-008 — Live missing-value encoding (M1, 2026-12-06)
+Plan §5 `FrameLM.vec` is a single frame, so cross-frame NaN interpolation is impossible online.
+A missing hand/joint in `HolisticExtractor.process` is filled with **0.0 before** shoulder
+normalisation — exactly what `interpolate_nans` does for an all-NaN column in the clip pipeline,
+so the normalised value matches the training-time convention `(0 - mid) / width`. The clip-level
+parity path (`extract_clip`) keeps the original interpolation untouched and is bit-exact.
+Pose-unusable frames (all 6 pose triplets NaN) still return `vec=None`.

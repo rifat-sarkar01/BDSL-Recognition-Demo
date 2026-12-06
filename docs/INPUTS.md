@@ -184,7 +184,13 @@ Interpreter: `C:\Users\rifat\AppData\Local\Python\pythoncore-3.14-64\python.exe`
 
 ## Open [VERIFY] list (carry into later milestones)
 
-1. MediaPipe version behind the stored arrays (esp. BDSLW401 553-d producer, not in repo).
+1. MediaPipe version behind the stored arrays. **Partly resolved by M1 (2026-12-06):**
+   current mediapipe 1.0.0 + the stored `raw/BdSLW60/holistic_landmarker.task` reproduce the
+   stored BdSLW60 / BDSLW200 / BDSLVW16 arrays **bit-exactly** (60/60 sampled clips, mad 0.0 —
+   `thesis_docs/demo/tables/parity_landmarks.md`), so those arrays were made with an equivalent
+   model+version. **Still [VERIFY]:** the BDSLW401 553-d producer (not in the repo) — its output
+   differs measurably (0.0 sentinels for missing hands, pose z mad 0.08 vs a fresh run);
+   see DEMO-007.
 2. `method_card.md` says `max(width, 1e-6)`; code replaces with `1.0` — doc fix needed.
 3. Extraction worker default: code 6 vs docs 8.
 4. `vocab_health_domain.csv` missing; §8 markdown table is the only source.
