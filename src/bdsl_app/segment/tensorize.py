@@ -146,3 +146,27 @@ def frames_to_array(frames: Sequence[FrameLM]) -> np.ndarray:
     rows = [np.zeros(NUM_TOTAL, dtype=np.float32) if f.vec is None
             else np.asarray(f.vec, dtype=np.float32) for f in frames]
     return np.stack(rows, axis=0)
+
+
+def effective_fps(frames: Sequence[FrameLM]) -> float:
+    """Average frame rate of a segment from its timestamps (30.0 if degenerate)."""
+    if len(frames) < 2:
+        return 30.0
+    span = frames[-1].t - frames[0].t
+    if span <= 0:
+        return 30.0
+    return (len(frames) - 1) / span
+
+
+def tensorize_frames(frames: Sequence[FrameLM], length: int = DEFAULT_LENGTH,
+                     resample_to_fps: float | None = None) -> tuple[np.ndarray, int, float]:
+    """One segment's frames -> ``(x, n_valid, fps)`` (used by both segmenters).
+
+    ``fps`` is measured from the frame timestamps (webcam timestamps are
+    wall-clock, not a fixed rate) and only matters when ``resample_to_fps`` is
+    set.
+    """
+    arr = frames_to_array(frames)
+    fps = effective_fps(frames)
+    x, n_valid = tensorize(arr, fps, length=length, resample_to_fps=resample_to_fps)
+    return x, n_valid, fps

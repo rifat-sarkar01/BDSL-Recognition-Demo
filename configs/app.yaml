@@ -12,15 +12,15 @@ landmarks:
 
 segmenter:
   mode: gated                   # gated | sliding
-  on_hold_s: 0.15               # CAL
-  off_hold_s: 0.50              # CAL
-  min_len_s: 0.40               # CAL
-  max_len_s: 4.00               # CAL
-  pre_pad_s: 0.20               # CAL
-  post_pad_s: 0.20              # CAL
-  y_rest: 0.80                  # CAL: wrist y (shoulder-width units, y down) below which hands count as resting
-  v_move: 0.50                  # CAL: smoothed wrist speed (shoulder-widths per second)
-  speed_ema: 0.5                # CAL
+  on_hold_s: 0.10               # CAL 2026-12-07: stage-2 grid (run calibrate_segmenter_20261207_065524)
+  off_hold_s: 1.00              # CAL 2026-12-07: stage-2 grid (grid upper bound; see calibration table)
+  min_len_s: 0.40               # CAL 2026-12-07: min(0.40, floor05(gt_len_p05=0.99))
+  max_len_s: 7.00               # CAL 2026-12-07: ceil(gt_len_max=6.83)
+  pre_pad_s: 0.30               # CAL 2026-12-07: stage-2 grid
+  post_pad_s: 0.10              # CAL 2026-12-07: stage-2 grid
+  y_rest: 0.30                  # CAL 2026-12-07: floor05(idle-y p05=-0.865) clamped to the 0.30 floor
+  v_move: 0.55                  # CAL 2026-12-07: ceil05(idle-speed p95=0.526)
+  speed_ema: 0.5                # CAL: unchanged (plan §7.2 default; time-corrected EMA)
   sliding: {window_s: 1.8, stride_s: 0.3, dedupe_s: 1.0}
 
 tensor:
@@ -35,8 +35,8 @@ models:
   flip_tta: false
 
 words:
-  tau: 0.35                     # CAL on val: min ensemble top-1 prob to be "accepted"
-  margin: 0.10                  # CAL on val: min top1-top2 margin
+  tau: 0.20                     # CAL 2026-12-07: stage-4 F1 grid best (run calibrate_segmenter_20261207_065524)
+  margin: 0.05                  # CAL 2026-12-07: stage-4 F1 grid best (grid lower bound)
   dedupe_s: 1.0
   commit_idle_s: 2.0
   vocab_preset: all             # all | demo38

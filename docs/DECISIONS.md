@@ -112,3 +112,17 @@ legacy-553 provenance, not gated. The owner declined the optional n=500 lineage-
 no rerun required. The plan-literal whole-sample FAIL stays visible in
 `thesis_docs/demo/tables/parity.md` and `demo/progress.md` — it is not erased, only scoped,
 and the ~6–10 pt BDSLW401 live-vs-offline gap is carried as an M3+ limitation (§6.2).
+
+## DEMO-011 — Optional `Segmenter.in_flight` capability (M3, 2026-12-07)
+
+Plan §5 freezes the `Segmenter` interface as `push`/`flush`. M3 adds an **optional**
+attribute `in_flight: bool` (not a signature change: `SlidingSegmenter` and any segmenter
+without it behave exactly as before). Meaning: *a sign is in progress right now*.
+
+- `GatedSegmenter.in_flight` = `(state == "SIGNING")`.
+- `SlidingSegmenter.in_flight` = `False` always — sliding windows commit on the §7.4 idle
+  timer, so there is no open segment to protect.
+- `pipeline/runner.py` consults `getattr(seg, "in_flight", False)` and **suppresses sentence
+  commits while in flight**: without this, the idle timer can fire a commit for the previous
+  sentence while the user is already signing the next one, which would emit a premature
+  sentence boundary in the live demo. Purely additive; no frozen §5 signature was modified.
