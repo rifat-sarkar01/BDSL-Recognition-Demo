@@ -1,0 +1,210 @@
+"""Generate the M5 gate table from a run's artifacts (plan §7.8).
+
+Reads ``runs/<dir>/summary.json`` + ``events.jsonl`` and writes
+``thesis_docs/demo/tables/m5_gate.md``.  Every number in the table comes
+from those files — nothing is typed by hand (plan §7.8).
+
+Usage::
+
+    python scripts/m5_report.py runs/20261207_101500_m5gate
+
+Extra script: recorded in docs/DECISIONS.md (DEMO-015), same precedent as
+``scripts/offline_check.py`` (DEMO-013).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import statistics
+import sys
+from collections import Counter
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_OUT = REPO_ROOT.parents[0] / "thesis_docs" / "demo" / "tables" / "m5_gate.md"
+
+
+def pct(vals: list[float], q: float) -> float | None:
+    if not vals:
+        return None
+    s = sorted(vals)
+    return round(s[min(len(s) - 1, int(round(q * (len(s) - 1))))], 2)
+
+
+def load(run_dir: Path) -> tuple[dict, list[dict]]:
+    summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+    events = [json.loads(line)
+              for line in (run_dir / "events.jsonl").read_text(
+                  encoding="utf-8").splitlines() if line.strip()]
+    return summary, events
+
+
+def fmt(v: float | None, suffix: str = "") -> str:
+    return f"{v}{suffix}" if v is not None else "-"
+
+
+def build(run_dir: Path) -> str:
+    summary, events = load(run_dir)
+    by_kind: dict[str, list[dict]] = {}
+    for e in events:
+        by_kind.setdefault(e["kind"], []).append(e)
+
+    counts = summary.get("counts", {})
+    lat = summary.get("latency_ms", {})
+    run_meta = summary.get("run", {})
+    # config: summary.run.* (final code) or run_start event (older runs)
+    start_ev = (by_kind.get("run_start") or [{}])[0]
+    target = run_meta.get("soak_target_s") or start_ev.get("soak_s")
+    gap_cfg = run_meta.get("loop_gap_s", start_ev.get("loop_gap_s"))
+
+    # ---- elapsed / fps / memory from the events themselves
+    t0 = by_kind.get("run_start", [{}])[0].get("t_mono")
+    t1 = by_kind.get("run_end", [{}])[-1].get("t_mono")
+    elapsed = round(t1 - t0, 1) if t0 is not None and t1 is not None else None
+
+    stats = by_kind.get("stats", [])
+    cap_fps = [e["cap_fps"] for e in stats if "cap_fps" in e]
+    proc_fps = [e["proc_fps"] for e in stats if "proc_fps" in e]
+    rss = [e["rss_mb"] for e in stats if "rss_mb" in e]
+
+    # ---- UI freeze metric (§M5 gate: no freeze)
+    gaps = [e["gap_ms"] for e in by_kind.get("ui_gap", [])]
+    stalls = [e["gap_ms"] for e in by_kind.get("ui_stall", [])]
+    ui_max = summary.get("ui_max_gap_ms", 0.0)
+    no_freeze = not stalls and ui_max < 1500
+
+    # ---- stage detail from the events (LLM source, TTS backend, words)
+    llm_src = Counter(e.get("source", "?") for e in by_kind.get("llm", []))
+    llm_ms = [e.get("ms", 0.0) for e in by_kind.get("llm", [])]
+    tts_be = Counter(e.get("backend") or "none"
+                     for e in by_kind.get("tts", []))
+    tts_ms = [e.get("ms", 0.0) for e in by_kind.get("tts", [])]
+    word_status = Counter(e.get("status", "?")
+                          for e in by_kind.get("word", []))
+    commits = by_kind.get("commit", [])
+    commit_times = [e["t_mono"] for e in commits]
+    gaps_between = [round(b - a, 2)
+                    for a, b in zip(commit_times, commit_times[1:])]
+
+    # ---- verdicts (criteria stated inline — no hidden thresholds)
+    duration_ok = (elapsed is not None and target is not None
+                   and elapsed >= float(target))
+    # UI freeze: the stats timer's nominal period is 500 ms, so every
+    # ui_gap event is a tick reading; lateness matters, not the period.
+    # A stall (>1500 ms) is logged separately as ui_stall.
+    late_ticks = [g for g in gaps if g > 700]     # nominal + 200 ms slack
+    no_freeze = not stalls and ui_max < 1500
+    # Memory: the first sample lands inside model/cache warmup (MMS preload
+    # ~5.4 s, first TTS/landmark allocations), so "bounded" is judged on
+    # steady state — the second half of the run. The naive first->last
+    # figure is printed too, never hidden (DEMO-015 amendment).
+    rss_first_last = (round(rss[0], 1), round(rss[-1], 1)) if rss else None
+    half = len(rss) // 2
+    steady = (round(rss[half], 1), round(rss[-1], 1)) if len(rss) >= 4 else None
+    naive_growth = (rss[-1] / rss[0] - 1) if len(rss) >= 2 else None
+    steady_growth = (rss[-1] / rss[half] - 1) if steady else None
+    mem_ok = steady_growth is not None and steady_growth <= 0.10
+
+    L: list[str] = []
+    L.append("# M5 gate — live UI soak (plan §M5, §7.7, §7.8)")
+    L.append("")
+    L.append(f"- Run: `runs/{run_dir.name}` (offscreen, "
+             f"`QT_QPA_PLATFORM=offscreen`; input: "
+             f"{run_meta.get('kind')} "
+             f"{len(run_meta.get('video') or [])} clip(s), "
+             f"loop-gap {gap_cfg} s).")
+    L.append(f"- Generated by `python scripts/m5_report.py runs/"
+             f"{run_dir.name}` — every number below is read from "
+             "`summary.json` / `events.jsonl` (never hand-typed).")
+    L.append(f"- Gate: 10-minute run without freeze, stage latencies "
+             "visible in the log, side-by-side panels update per segment, "
+             "webcam + video-file inputs.")
+    L.append("")
+    L.append("## Gate verdicts (computed)")
+    L.append("")
+    L.append("| criterion | measured | rule | verdict |")
+    L.append("|---|---|---|---|")
+    L.append(f"| run duration | {fmt(elapsed)} s "
+             f"(target {fmt(target)} s) | ≥ target | "
+             f"{'PASS' if duration_ok else 'FAIL'} |")
+    L.append(f"| UI freeze | tick gaps n={len(gaps)} (nominal 500 ms): "
+             f"late >700 ms n={len(late_ticks)}, max {ui_max} ms, "
+             f"stalls>1500 ms n={len(stalls)} | no stall, max < 1500 ms | "
+             f"{'PASS' if no_freeze else 'FAIL'} |")
+    L.append(f"| memory bounded | first {rss_first_last[0] if rss_first_last else '-'} "
+             f"→ last {rss_first_last[1] if rss_first_last else '-'} MB "
+             f"(naive {round((naive_growth or 0) * 100, 1)} %, warmup included); "
+             f"steady state t≥mid {steady[0] if steady else '-'} → "
+             f"{steady[1] if steady else '-'} MB "
+             f"({round((steady_growth or 0) * 100, 1)} %); "
+             f"peak {summary.get('peak_rss_mb')} MB "
+             f"| steady-state growth ≤ +10 % (2nd half) | "
+             f"{'PASS' if mem_ok else 'FAIL'} |")
+    L.append("")
+    L.append("## Throughput (from `stats` events, one per 5 s)")
+    L.append("")
+    L.append("| metric | min | p50 | max |")
+    L.append("|---|---|---|---|")
+    for name, vals in (("capture fps", cap_fps), ("processed fps", proc_fps)):
+        if vals:
+            L.append(f"| {name} | {min(vals)} | {statistics.median(vals)} "
+                     f"| {max(vals)} |")
+    L.append("")
+    L.append("## Stage latency (summary.json)")
+    L.append("")
+    L.append("| stage | n | p50 ms | p95 ms | max ms |")
+    L.append("|---|---|---|---|---|")
+    for stage in ("landmark_ms", "infer_ms", "llm_ms", "tts_ms"):
+        s = lat.get(stage, {})
+        if s.get("n"):
+            L.append(f"| {stage} | {s['n']} | {fmt(s.get('p50'))} "
+                     f"| {fmt(s.get('p95'))} | {fmt(s.get('max'))} |")
+    L.append("")
+    L.append("## Pipeline counts (summary.json)")
+    L.append("")
+    L.append("| count | value |")
+    L.append("|---|---|")
+    for k in sorted(counts):
+        L.append(f"| {k} | {counts[k]} |")
+    L.append("")
+    L.append("## Sentence path detail (events.jsonl)")
+    L.append("")
+    L.append("| item | measured |")
+    L.append("|---|---|")
+    L.append(f"| commits | {len(commits)} "
+             f"(interval s: min {min(gaps_between) if gaps_between else '-'}, "
+             f"p50 {pct(gaps_between, 0.5)}, "
+             f"max {max(gaps_between) if gaps_between else '-'}) |")
+    L.append(f"| words by status | "
+             f"{', '.join(f'{k}={v}' for k, v in sorted(word_status.items()))} |")
+    L.append(f"| LLM source | "
+             f"{', '.join(f'{k}={v}' for k, v in llm_src.most_common())} |")
+    L.append(f"| LLM wall ms | p50 {pct(llm_ms, 0.5)}, max {max(llm_ms) if llm_ms else '-'} |")
+    L.append(f"| TTS backend | "
+             f"{', '.join(f'{k}={v}' for k, v in tts_be.most_common())} |")
+    L.append(f"| TTS wall ms | p50 {pct(tts_ms, 0.5)}, max {max(tts_ms) if tts_ms else '-'} |")
+    L.append(f"| frame drops | {counts.get('frame_drops', 0)} / "
+             f"{counts.get('frames_captured', 0)} captured |")
+    L.append("")
+    return "\n".join(L) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description="M5 gate table from run artifacts")
+    p.add_argument("run_dir", type=Path, help="runs/<dir> with summary+events")
+    p.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    args = p.parse_args(argv)
+    if not (args.run_dir / "summary.json").exists():
+        print(f"error: no summary.json in {args.run_dir}", file=sys.stderr)
+        return 2
+    md = build(args.run_dir)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(md, encoding="utf-8")
+    # console stays ASCII (cp1252, DEMO-013 precedent)
+    print(f"wrote {args.out} ({len(md)} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

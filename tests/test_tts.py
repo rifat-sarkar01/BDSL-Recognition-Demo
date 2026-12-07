@@ -190,7 +190,21 @@ def test_build_tts_returns_manager():
 
 
 # ----------------------------------------------------------------- player ----
-def test_player_without_pyside6_fails_soft():
+def test_player_without_pyside6_fails_soft(monkeypatch):
+    # PySide6 is installed since DEMO-014; hide it at import time to
+    # exercise the fail-soft path (playback failure shows a message and
+    # never raises).  Note: sys.modules[name] = None segfaults PySide6's
+    # importer on Python 3.14 (measured), so patch builtins.__import__.
+    import builtins
+
+    real_import = builtins.__import__
+
+    def fake_import(name, *args, **kwargs):
+        if name.startswith("PySide6"):
+            raise ImportError(f"No module named {name!r}")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", fake_import)
     p = AudioPlayer()
     assert p.play("x.wav") is False
     assert "PySide6" in (p.error or "")

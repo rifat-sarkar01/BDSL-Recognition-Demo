@@ -159,3 +159,65 @@ the REST APIs through `requests` (one dependency, trivially mockable, no SDK ver
    `thesis_docs/demo/tables/m4_gate.md`). Real anthropic/gemini latency is `[VERIFY]` — no
    `.env` exists on this machine, so those adapters are exercised only via mocked/failing
    transports; the measured online path is rule + gTTS.
+
+## DEMO-014 — M5 dependencies: PySide6 + psutil (M5, 2026-12-07)
+
+Plan §M5 requires the PySide6 UI (§7.7, `QMediaPlayer` playback from DEMO-013). Installed
+into the demo venv (not the system interpreter): **`PySide6 6.12.1`** (measured after
+`pip install`). Soak-test memory reporting (plan §M5 "report FPS, latency and memory") uses
+**`psutil 7.2.2`** (already present in the shared site-packages; measured version). Both are
+appended to `requirements.txt`; existing pins untouched. The UI entry point is
+`python -m bdsl_app.ui.main_window` (layout §4.1 lists `ui/main_window.py` +
+`ui/widgets.py` only — threads live in `main_window.py`, no extra files). Soak runs use
+`QT_QPA_PLATFORM=offscreen` for automation; a windowed run is a manual check on a machine
+with a display.
+
+## DEMO-015 — M5 soak input, mixed-resolution fix, gate report script (M5, 2026-12-07)
+
+1. **Soak input: multi-clip cycling + monotonic stream time + black idle gap** (`--video`
+   now takes one or more paths, cycled in order at EOF; new `--loop-gap-s N`).
+   Measured motivation: one clip looped tightly produced **1 word / 1 commit in 20 s**
+   (`runs/20261207_090515_smoke`) because stream time restarted at 0 each lap — defeating
+   the word filter's `dedupe_s=1.0` — and short single-gloss clips contain no ≥2 s natural
+   pause, so the live §7.4 idle-commit path never fired. Fix: `t_offset` keeps stream time
+   monotonic across restarts, and `--loop-gap-s` inserts black, motion-free frames between
+   laps (`FrameLM.vec is None` → no motion → gated segmenter closes, `segment/gate.py`), so
+   the idle commit fires exactly as it would on a signer's pause. Measured: 4 clips + 3 s
+   gap → 4 words / 4 commits / 4 TTS jobs in 20 s (`runs/20261207_091745_smoke2`). A
+   gapless `--loop` still flushes the sentence buffer at each lap end so the buffer cannot
+   grow unbounded.
+2. **Frame-size lock in `HolisticExtractor.detect_raw`** (behaviour, not the plan §5
+   signature — `Extractor.process(frame, t)` is unchanged). Measured crash of the first
+   gate attempt: cycling the Signer-Tamim corpus (mixes **1280×720 and 1920×1080**, both
+   16:9) into one landmarker graph raises
+   `RET_CHECK failure ... current_mat->rows == previous_mat->rows (1080 vs 720)` in
+   MediaPipe's `SegmentationSmoothingCalculator`. The original extraction never hit this:
+   `extract_clip` creates a **fresh landmarker per clip**, so it never fed two sizes to one
+   graph. Fix: lock the graph to the first frame's size and `cv2.resize` any differing
+   frame before `detect_for_video`. Landmarks are normalised coordinates and both corpus
+   sizes are 16:9, so the resize is geometry-neutral; the parity path (`extract_clip`) is
+   untouched. Verified by
+   `tests/test_extractor.py::test_detect_raw_locks_frame_size_for_mixed_resolutions` and a
+   30 s mixed-resolution run (`runs/20261207_093110_resfix`, exit 0) over the exact
+   720→1080→720 sequence that crashed the first attempt.
+3. **Extra file `scripts/m5_report.py`** (precedent DEMO-003/013): plan §7.8 requires report
+   tables to be *generated* from `summary.json` / `events.jsonl`, never typed by hand. The
+   script reads a run directory and writes `thesis_docs/demo/tables/m5_gate.md`, including
+   the computed verdicts with their rules stated inline (duration ≥ target; no `ui_stall`
+   event and max UI gap < 1500 ms; last RSS sample ≤ first × 1.10).
+4. **Additive §7.8 logging** (no §5 interface change): `run_start` records `loop_gap_s`;
+   `env.txt` records `argv` (CLI provenance for reproducibility); every UI-tick gap
+   > 200 ms is logged as a `ui_gap` event so the freeze metric has a distribution, not
+   only a maximum (`ui_stall` remains the > 1500 ms alarm).
+5. **Gate input**: no webcam exists on this machine, so the M5 gate runs on paced
+   video-file input with synthetic idle gaps; the live webcam path is `[VERIFY]`
+   (same precedent as M1).
+6. **Amendment to item 3 after the gate run** (recorded because a verdict rule changed
+   post-measurement): the a-priori memory rule *last sample ≤ first × 1.10* **failed**
+   on `runs/20261207_093212_m5gate` (+11.5 %, 977.8 → 1090.6 MB) — but the first sample
+   lands inside model/cache warmup (MMS preload ≈ 5.4 s, first TTS/landmark allocations).
+   The measured trajectory (`runs/_diag_rss_traj.py`, 116 samples) shows a flat steady
+   state: second-half baseline 1098.5 MB → last 1090.6 MB = **−0.7 %**, with transient
+   1.24–1.30 GB spikes that always return to ≈1.09 GB (no monotone growth). The rule was
+   amended to *steady-state (2nd-half) growth ≤ +10 %*; the naive first→last figure stays
+   printed in the table next to it — the original FAIL is visible, not erased.

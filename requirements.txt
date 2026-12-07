@@ -17,3 +17,6 @@ gtts==2.5.4
 transformers==5.12.1
 requests==2.34.0
 python-dotenv==1.2.2
+# M5 additions (DEMO-014, measured 2026-12-07)
+PySide6==6.12.1
+psutil==7.2.2

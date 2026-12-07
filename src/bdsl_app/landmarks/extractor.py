@@ -106,6 +106,7 @@ class HolisticExtractor:
     def __init__(self, model_path: str | Path | None = None) -> None:
         self._landmarker = create_landmarker(model_path)
         self._last_ts_ms = -1
+        self._in_size: tuple[int, int] | None = None   # (h, w) of first frame
 
     def detect_raw(self, frame_bgr: np.ndarray, t: float) -> tuple[np.ndarray, tuple[bool, bool]]:
         """Raw (NaN-filled) 144-d row + hand presence for one BGR frame."""
@@ -113,6 +114,17 @@ class HolisticExtractor:
         import mediapipe as mp
 
         rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
+        # One landmarker graph per run: MediaPipe's segmentation smoothing
+        # RET_CHECKs equal frame sizes on every call (measured crash cycling
+        # mixed-resolution clips: 1080 vs 720 rows).  The original extraction
+        # never hit this — extract_clip creates a fresh landmarker per clip.
+        # Landmarks are normalised coordinates, so locking the graph to the
+        # first frame's size is geometry-neutral (both corpus sizes are 16:9).
+        if self._in_size is None:
+            self._in_size = rgb.shape[:2]
+        elif rgb.shape[:2] != self._in_size:
+            h, w = self._in_size
+            rgb = cv2.resize(rgb, (w, h))
         image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
         ts_ms = int(t * 1000)
         if ts_ms <= self._last_ts_ms:  # Tasks VIDEO mode needs increasing stamps

@@ -134,12 +134,47 @@ def test_detect_raw_timestamps_strictly_increase() -> None:
     ext = HolisticExtractor.__new__(HolisticExtractor)
     ext._landmarker = _StubLandmarker()
     ext._last_ts_ms = -1
+    ext._in_size = None
     frame = np.zeros((16, 16, 3), np.uint8)
     ext.detect_raw(frame, 0.0)      # -> 0
     ext.detect_raw(frame, 0.0)      # equal stamp -> bumped to 1
     ext.detect_raw(frame, 0.0005)   # 0.5 ms -> 0, already used -> 2
     assert seen == [0, 1, 2]
     assert mediapipe is not None
+
+
+def test_detect_raw_locks_frame_size_for_mixed_resolutions() -> None:
+    """MediaPipe RET_CHECKs equal frame sizes on every detect call.
+
+    Measured (M5 multi-clip soak): cycling 1280x720 and 1920x1080 clips
+    into one landmarker crashes with ``current_mat->rows ==
+    previous_mat->rows (1080 vs 720)``.  ``detect_raw`` must feed the
+    graph the first frame's size for every later frame (landmarks are
+    normalised, so the resize is geometry-neutral).
+    """
+    pytest.importorskip("mediapipe")
+    from bdsl_app.landmarks.extractor import HolisticExtractor
+
+    shapes: list[tuple[int, ...]] = []
+
+    class _StubLandmarker:
+        def detect_for_video(self, image, ts_ms: int):
+            shapes.append(image.numpy_view().shape)
+            return _result()
+
+        def close(self) -> None:  # pragma: no cover - never called here
+            pass
+
+    ext = HolisticExtractor.__new__(HolisticExtractor)
+    ext._landmarker = _StubLandmarker()
+    ext._last_ts_ms = -1
+    ext._in_size = None
+    ext.detect_raw(np.zeros((720, 1280, 3), np.uint8), 0.0)
+    ext.detect_raw(np.zeros((1080, 1920, 3), np.uint8), 0.033)   # other res
+    ext.detect_raw(np.zeros((720, 1280, 3), np.uint8), 0.066)
+    assert shapes[0] == (720, 1280, 3)
+    assert shapes[1] == shapes[0]          # 1080p frame resized down
+    assert shapes[2] == shapes[0]          # native frame untouched
 
 
 def test_create_landmarker_uses_stored_model() -> None:
