@@ -221,3 +221,69 @@ with a display.
    1.24–1.30 GB spikes that always return to ≈1.09 GB (no monotone growth). The rule was
    amended to *steady-state (2nd-half) growth ≤ +10 %*; the naive first→last figure stays
    printed in the table next to it — the original FAIL is visible, not erased.
+
+## DEMO-016 — M6 proxy sentence set, word choice, derived videos (M6, 2026-12-07)
+
+1. **Proxy sentence set (owner-approved).** Plan §M6 step 1 asks for a *recorded* mini
+   sentence set (10 sentences × 2 signers, fresh human recordings). No such recordings
+   exist on this machine; the owner chose a **proxy set built from existing corpus clips**
+   (same CSV schema, rows marked `[proxy]` so real recordings can replace them later
+   without a schema change). Each proxy sentence = two isolated-gloss clips concatenated
+   with ffmpeg with a **~1.2 s black pause** between them — just over
+   `segmenter.off_hold_s: 1.00`, so the gated segmenter closes each gloss as its own
+   segment and the §7.4 idle-commit path fires once per sentence at end of stream
+   (`commit_idle_s: 2.0` > 1.2 s). Derived videos are stored under `runs/m6_sentences/`
+   (git-ignored, same as every run artifact); `data/sentences.csv` records their paths.
+   `scripts/build_sentences.py` (extra file, DEMO-003/013 precedent) regenerates them.
+2. **Word choice = plan §M6 criterion, measured.** Eligible glosses are those with
+   **ensemble per-class test recall ≥ 0.85 or in demo38** (D3: the demo's word chooser is
+   `ensemble = mean(gcn_joint, gcn_fused)` softmax, so the ensemble is the recall basis).
+   `ytest` was reconstructed from `phase4/master_index.csv` (`split == "test"`, n = 15,265,
+   the notebook's file order) and **verified**: the regenerated confusion matrices match the
+   stored `cm_test_tta.npy` on 15,264/15,265 samples (the one difference is sample 14987,
+   an exact float32 logit tie 355/70 = −2.566 broken differently by numpy vs torch argmax),
+   and the recomputed ensemble top-1 = **0.7401 = plan reference**. Result: **13/16
+   eligible** — asa .913, bosa 1.000, darano 1.000, jana .973, jawa .526 (demo38),
+   kaj 1.000, kata .919, khawa .865, lekha 1.000, pora .939, takano 1.000, utha .943,
+   vanga .940. **Excluded: hata (.718), newa_dewa (.464), rakha (.830)** — none of the
+   three is in demo38, so none qualifies by either route (measured deviation from the
+   plan's 16-gloss pool; recorded, not silently dropped). The 13 eligible glosses are
+   paired into 10 two-word sentences × 2 signers (Signer-Tamim, Signer-Rifat — the only
+   two signers in BDSLVW16); all 13 gloss folders exist for both signers (13–31 clips
+   each, mixed 1280×720/1920×1080, 28–51 fps — DEMO-015's frame-size lock covers this).
+   Bangla reference words in `sentences.csv` come from `assets/labels.json` `bangla`
+   fields (never hand-translated).
+3. **Extra files `eval/sentence_eval.py` + `eval/latency.py`** (DEMO-003 precedent):
+   plan §M6 steps 2 and 4 name them explicitly. Ablations (`--variant`): `baseline`
+   (ensemble + vocab `all` + gated + top-3 candidates), `single_a` (gcn_joint),
+   `single_b` (gcn_fused), `vocab_demo38` (mask on), `no_candidates`
+   (`llm.use_candidates=false`), `sliding` (sliding segmenter). Rule-based LLM only
+   (no `.env` on this machine — online providers are `[VERIFY]`, DEMO-013 precedent);
+   TTS is skipped in sentence_eval (text metrics only — M4 already measured audio
+   latency). `eval/latency.py` derives the four plan §M6 stages from `events.jsonl` +
+   `summary.json`: capture→landmarks (`landmark_ms`), segment→words (`infer_ms`),
+   commit→LLM (`llm.t_mono − commit.t_mono` by `n`), LLM→audio
+   (`tts.t_mono − llm.t_mono` by `n`).
+4. **Fluency stays `NEEDS-RATING`.** Plan §M6 step 2 asks for a manual fluency rating
+   (1–5) per output; ratings are the owner's to give, so the table ships the column
+   empty with a one-line hint (AGENTS.md: empty sections stay NEEDS-DATA, no padding).
+
+## DEMO-017 — M6 proxy videos can idle-commit before sentence end (M6, 2026-12-07)
+
+1. **Measured deviation from DEMO-016 §1; do not hide it.** The baseline evaluation on the
+   20 proxy videos produced **32 commits for 20 CSV rows**, not one commit per row: 12 rows
+   committed the two words separately (commit sizes `[1, 1]`), and 8 rows committed them
+   together (`[2]`). All 20 rows still produced 2 kept words and 2 segments (40 total).
+   The inserted 1.2 s black gap alone was therefore not sufficient to guarantee one
+   commit. Source-clip tails and the segmenter's onset/in-flight timing may contribute;
+   however, the runner does not persist the exact stream-time at which its commit check
+   fires, so the precise cause is `[VERIFY]`. No idle threshold/config was altered after
+   observing the result.
+2. **Evaluation follows the application output.** `sentence_eval.py` runs the configured
+   gated pipeline and corrects each actual commit; `exact_post` compares the resulting
+   output, including per-commit sentence punctuation, to the row reference. This explains
+   why exact-post (0.10) is lower than exact-pre (0.35) despite a measured word-correction
+   rate of 0.00 under the rule fallback. The per-row JSON now preserves
+   `commit_word_counts` and `commit_word_spans` so the fragmentation and its timing are
+   auditable. This is a measured segmentation limitation of the proxy clips, not an
+   adjusted gate or a claim that the requested fresh human sentence set was tested.

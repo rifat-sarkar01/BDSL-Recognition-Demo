@@ -1,1 +1,21 @@
 id,video_path,ref_words,ref_sentence_bn,signer
+s01,runs/m6_sentences/proxy/tamim_s01.mp4,asa bosa,আসা বসা,Tamim
+s01,runs/m6_sentences/proxy/rifat_s01.mp4,asa bosa,আসা বসা,Rifat
+s02,runs/m6_sentences/proxy/tamim_s02.mp4,darano jana,দাঁড়ানো জানা,Tamim
+s02,runs/m6_sentences/proxy/rifat_s02.mp4,darano jana,দাঁড়ানো জানা,Rifat
+s03,runs/m6_sentences/proxy/tamim_s03.mp4,jawa kaj,যাওয়া কাজ,Tamim
+s03,runs/m6_sentences/proxy/rifat_s03.mp4,jawa kaj,যাওয়া কাজ,Rifat
+s04,runs/m6_sentences/proxy/tamim_s04.mp4,kata khawa,কাটা খাওয়া,Tamim
+s04,runs/m6_sentences/proxy/rifat_s04.mp4,kata khawa,কাটা খাওয়া,Rifat
+s05,runs/m6_sentences/proxy/tamim_s05.mp4,lekha pora,লেখা পড়া,Tamim
+s05,runs/m6_sentences/proxy/rifat_s05.mp4,lekha pora,লেখা পড়া,Rifat
+s06,runs/m6_sentences/proxy/tamim_s06.mp4,takano utha,তাকানো ওঠা,Tamim
+s06,runs/m6_sentences/proxy/rifat_s06.mp4,takano utha,তাকানো ওঠা,Rifat
+s07,runs/m6_sentences/proxy/tamim_s07.mp4,vanga asa,ভাঙা আসা,Tamim
+s07,runs/m6_sentences/proxy/rifat_s07.mp4,vanga asa,ভাঙা আসা,Rifat
+s08,runs/m6_sentences/proxy/tamim_s08.mp4,bosa darano,বসা দাঁড়ানো,Tamim
+s08,runs/m6_sentences/proxy/rifat_s08.mp4,bosa darano,বসা দাঁড়ানো,Rifat
+s09,runs/m6_sentences/proxy/tamim_s09.mp4,jana jawa,জানা যাওয়া,Tamim
+s09,runs/m6_sentences/proxy/rifat_s09.mp4,jana jawa,জানা যাওয়া,Rifat
+s10,runs/m6_sentences/proxy/tamim_s10.mp4,kaj kata,কাজ কাটা,Tamim
+s10,runs/m6_sentences/proxy/rifat_s10.mp4,kaj kata,কাজ কাটা,Rifat
