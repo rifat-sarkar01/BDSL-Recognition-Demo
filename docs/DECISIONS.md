@@ -126,3 +126,36 @@ without it behave exactly as before). Meaning: *a sign is in progress right now*
   commits while in flight**: without this, the idle timer can fire a commit for the previous
   sentence while the user is already signing the next one, which would emit a premature
   sentence boundary in the live demo. Purely additive; no frozen §5 signature was modified.
+
+## DEMO-012 — M4 dependencies added to requirements.txt (M4, 2026-12-07)
+
+Plan §M4 needs gTTS (online TTS), transformers (offline MMS-TTS) and
+python-dotenv (`.env` key loading, plan §6: keys only in `.env`, never printed). None were
+in the M0-pinned `requirements.txt` (which covers only M0–M2); all were already
+installed in the shared system site-packages (measured 2026-12-07: `gtts 2.5.4`,
+`transformers 5.12.1`, `requests 2.34.0`, `python-dotenv 1.2.2`).
+Appending them with measured versions; the existing pins are untouched. The `anthropic` and
+`google-genai` SDKs are also present but deliberately **not** required: the M4 adapters call
+the REST APIs through `requests` (one dependency, trivially mockable, no SDK version lock).
+`PySide6` is still absent — M5 installs it with its own decision (§7.7 player).
+
+## DEMO-013 — M4 additions: `scripts/offline_check.py`, escaped Bangla output, gate reading (M4, 2026-12-07)
+
+1. **Extra file `scripts/offline_check.py`** (same precedent as DEMO-003): plan §M4 step 4
+   says "disable network, confirm rule fallback + MMS" but names no file. The script kills
+   networking at the socket level (`socket.socket.connect` / `create_connection` /
+   `getaddrinfo` raise), forces `HF_HUB_OFFLINE=1`, and exits 0 only when the LLM falls to
+   `rule` **and** the TTS chain falls to `mms` producing a non-empty wav. Result JSON:
+   `runs/offline_check_<ts>.json`.
+2. **CLI `--speak` prints Bangla ASCII-escaped** (`\u09A6…`, `ascii_safe`) instead of raw
+   Bangla: the console is cp1252 (measured in M3 — printing Bangla raises
+   `UnicodeEncodeError`), and inventing a romanisation of the *corrected sentence* would
+   fabricate display text. The bytes are the real sentence; the audio file is the real
+   speech. Romanised labels keep the M3 report format unchanged.
+3. **Gate reading**: "video file → spoken Bangla sentence end-to-end" is satisfied by the CLI
+   producing the audio file (`runs/tts_cache/*.mp3`); interactive playback needs
+   `QMediaPlayer` (§7.6) which requires PySide6 — deferred to M5 with the UI. Commit-to-audio
+   is measured as LLM wall + TTS wall per committed sentence (table
+   `thesis_docs/demo/tables/m4_gate.md`). Real anthropic/gemini latency is `[VERIFY]` — no
+   `.env` exists on this machine, so those adapters are exercised only via mocked/failing
+   transports; the measured online path is rule + gTTS.

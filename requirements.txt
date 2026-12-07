@@ -12,3 +12,8 @@ PyYAML==6.0.3
 scikit-learn==1.9.0
 scipy==1.18.0
 pytest==9.1.1
+# M4 additions (DEMO-012, measured 2026-12-07 in the same site-packages)
+gtts==2.5.4
+transformers==5.12.1
+requests==2.34.0
+python-dotenv==1.2.2
