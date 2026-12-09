@@ -244,11 +244,14 @@ def bench_live(cfg: dict[str, Any], video_path: str | Path | None,
     extractor = HolisticExtractor()
     try:
         try:
+            source_cfg = cfg.get("source", {})
             cam = WebcamSource(
-                index=int(cfg.get("source", {}).get("webcam_index", 0)),
-                width=int(cfg.get("source", {}).get("width", 640)),
-                height=int(cfg.get("source", {}).get("height", 480)),
-                mirror_preview=bool(cfg.get("source", {}).get("mirror_preview", True)),
+                index=source_cfg.get("webcam_index", "auto"),
+                width=int(source_cfg.get("width", 640)),
+                height=int(source_cfg.get("height", 480)),
+                mirror_preview=bool(source_cfg.get("mirror_preview", True)),
+                backend=str(source_cfg.get("backend", "auto") or "auto"),
+                prefer=str(source_cfg.get("prefer", "") or ""),
             )
         except RuntimeError as exc:
             out["webcam"] = {"error": str(exc)}

@@ -1,5 +1,11 @@
 source:
-  webcam_index: 0
+  # auto = probe devices and use the first that opens (never assumes index 0);
+  # an integer forces that index and skips all probing / name matching.
+  webcam_index: auto
+  backend: auto               # auto = MSMF then DSHOW | msmf | dshow
+  prefer: DroidCam            # auto-selection must match this Windows camera
+                              # name (case-insensitive); '' = accept any.
+                              # A concrete webcam_index bypasses this gate.
   target_fps: 30
   width: 640
   height: 480

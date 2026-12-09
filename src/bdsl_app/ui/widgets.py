@@ -31,6 +31,8 @@ class VideoPanel(QWidget):
         self.image.setSizePolicy(QSizePolicy.Policy.Expanding,
                                  QSizePolicy.Policy.Expanding)
         self.fps = QLabel("fps: -")
+        self.device = QLabel("camera: -")
+        self.device.setWordWrap(True)
         self.state = QLabel("IDLE")
         self.state.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.state.setFixedSize(110, 22)
@@ -43,6 +45,7 @@ class VideoPanel(QWidget):
         lay.setContentsMargins(4, 4, 4, 4)
         lay.addLayout(top)
         lay.addWidget(self.image, 1)
+        lay.addWidget(self.device)
 
     def show_frame(self, bgr: np.ndarray) -> None:
         """Render one BGR frame (called only from the UI thread)."""
@@ -56,6 +59,14 @@ class VideoPanel(QWidget):
     def set_fps(self, fps: float | str) -> None:
         self.fps.setText(f"fps: {fps}" if isinstance(fps, str)
                          else f"fps: {fps:.1f}")
+
+    def set_device(self, text: str, ok: bool = True) -> None:
+        """Selected camera + connection status (ok=False marks a failure)."""
+        self.device.setText(text)
+        if ok:
+            self.device.setStyleSheet("")
+        else:
+            self.device.setStyleSheet("color:#c62828; font-weight:bold;")
 
     def set_state(self, state: str) -> None:
         self.state.setText(state)

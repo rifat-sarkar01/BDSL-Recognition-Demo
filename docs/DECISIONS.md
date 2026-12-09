@@ -287,3 +287,48 @@ with a display.
    `commit_word_counts` and `commit_word_spans` so the fragmentation and its timing are
    auditable. This is a measured segmentation limitation of the proxy clips, not an
    adjusted gate or a claim that the requested fresh human sentence set was tested.
+
+## DEMO-018 - Phone camera over DroidCam USB replaces the webcam (2026-12-09)
+
+1. **OpenCV upgraded 5.0.0.93 -> 5.1.0.95 (`opencv-python`, `opencv-contrib-python`,
+   `opencv-python-headless`).** Root cause of "no camera opens" on this machine was
+   measured from `cv2.getBuildInformation()`: 5.0.0.93 has **no `Media Foundation:`
+   line** (only `DirectShow: YES`), while 5.1.0.95 reports `Media Foundation: YES` +
+   `DXVA: YES`. MSMF is the only backend that opens the DroidCam virtual camera here;
+   `CAP_DSHOW` fails in every version tested (videoInput cannot open the KS proxy
+   filter). Verified after the upgrade: `CAP_ANY`/`CAP_MSMF` open index 0 ->
+   640x480 BGR `uint8` @ 30 fps. Baseline suite after upgrade: 253 passed, 0 skipped
+   (the previously-skipped `test_webcam_source_if_present` now executes on the real
+   device). `requirements.txt` pin updated accordingly.
+2. **The existing `source:` config block is extended, not replaced** (zero schema
+   churn): `webcam_index` now accepts `auto` (default - probe, never assume index 0),
+   plus new `backend: auto` (msmf then dshow) and `prefer: DroidCam` (auto-selection
+   must match this Windows camera name; a concrete `webcam_index` bypasses the gate).
+   This maps 1:1 to the originally requested `camera.*` keys
+   (`camera.backend`/`camera.prefer`/`camera.index` -> `source.backend`/`source.prefer`/
+   `source.webcam_index`). The `webcam_index: 0` sample in docs/PLAN.md section 6 is
+   superseded by `configs/app.yaml`.
+3. **Device names come from Windows, not OpenCV.** OpenCV exposes no device-name API
+   (there is no `CAP_PROP_DEVICE_NAME`; only `CAP_PROP_BACKEND=42`), so the friendly
+   name is resolved dependency-free via `ctypes` (`cfgmgr32` device-interface list for
+   `GUID_DEVINTERFACE_CAMERA`) + `winreg` (`SYSTEM\CurrentControlSet\Enum\...`
+   `FriendlyName`/`DeviceDesc`). A name is attached to the chosen index only when
+   Windows reports exactly one camera (unique by elimination); with several cameras
+   and `prefer` set, selection raises and asks for an explicit `source.webcam_index`.
+   `comtypes`/pywin32/wmi are NOT used (not declared project dependencies).
+4. **Interface in plan section 5 is unchanged.** `WebcamSource.read()` still returns
+   `(ok, frame_bgr, t)`; `FrameLM`/`Segment`/`ModelOut` signatures, MediaPipe landmark
+   ordering/normalization, tensorize and the GCN weights are untouched. Additions are
+   additive only: `is_live`, `describe()`, `.name`, `.backend` on the sources and a
+   `source_info` UI signal. `parity_landmarks.bench_live` now forwards the raw
+   `webcam_index` (it may be the string `auto`) instead of `int(...)`.
+5. **Measured behaviour / limitations.** Probe cost (auto, happy path) ~0.1-0.4 s;
+   camera open+first frame 0.129 s, re-open 0.111 s (reconnect path). DroidCam
+   disconnect manifests as **black frames at full fps** (mean brightness 2.6/255 @
+   29.8 fps), not `read() == False`, so the UI reports the camera identity + FPS and
+   the run stops only when reads actually fail. The DroidCam *driver* device
+   (`ROOT\MEDIA\0000`, service `droidvcam0_vid0`) persists while installed, so
+   `prefer` gates on driver presence, not phone connection - `[VERIFY]` (cannot be
+   tested without physically disconnecting). Check (7) of the integration tests
+   ("original webcam still works") is **UNVERIFIED** on this machine: Windows reports
+   only `['DroidCam Video']`, no second camera exists to select.

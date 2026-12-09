@@ -238,6 +238,7 @@ class Bridge(QObject):
     tts_status = Signal(str)
     cleared = Signal()                # orchestrator buffer emptied
     notice = Signal(str)              # status-bar text
+    source_info = Signal(str, bool)   # camera identity + connected flag
     run_stopped = Signal()            # background stop sequence finished
 
     def __init__(self) -> None:
@@ -309,8 +310,14 @@ class CaptureThread(threading.Thread):
             except Exception as exc:            # no webcam / bad path
                 if self.bridge is not None:
                     self.bridge.notice.emit(f"source unavailable: {exc}")
+                    self.bridge.source_info.emit(
+                        f"camera unavailable — {exc}", False)
                 self.eof = True
                 return
+            if self.bridge is not None:
+                describe = getattr(src, "describe", None)
+                if callable(describe):
+                    self.bridge.source_info.emit(describe(), True)
             while not self.stop_event.is_set():
                 self.pacer.wait()
                 ok, frame, t = src.read()
@@ -325,7 +332,11 @@ class CaptureThread(threading.Thread):
             if self.stop_event.is_set() or not self.loop:
                 self.eof = True
                 if not self.stop_event.is_set() and self.bridge is not None:
-                    self.bridge.notice.emit("end of video")
+                    # a live camera that stops delivering frames is a
+                    # disconnect, not an end of file (DEMO-018)
+                    self.bridge.notice.emit(
+                        "camera disconnected or produced no frames"
+                        if getattr(src, "is_live", False) else "end of video")
                 return
             if self.on_restart is not None:
                 self.on_restart()
@@ -911,6 +922,7 @@ class MainWindow(QWidget):
         top.addWidget(self.status)
 
         # left: video + overlay + FPS + state badge
+        self._device_text = ""          # last camera identity (status updates)
         self.video_panel = VideoPanel()
         # centre: model A / model B panels side by side
         name_a = str(get_cfg(self.cfg, "models.a.name", "gcn_joint"))
@@ -967,6 +979,7 @@ class MainWindow(QWidget):
         b.tts_status.connect(self.sentence.set_tts_status)
         b.cleared.connect(self.chips.clear)
         b.notice.connect(self.status.setText)
+        b.source_info.connect(self._on_source_info)
         b.run_stopped.connect(self._on_run_stopped)
 
         self.chips.edited.connect(
@@ -992,6 +1005,20 @@ class MainWindow(QWidget):
     def _on_frame(self, arr: Any) -> None:
         self.video_panel.show_frame(arr)
         self.bridge.frame_pending = False
+
+    def _on_source_info(self, text: str, ok: bool) -> None:
+        """Camera identity or open failure, reported by the capture thread.
+
+        The camera itself is opened inside ``CaptureThread.run`` (via
+        ``source_factory``), so this slot only ever paints a label on the UI
+        thread and never waits for the device.
+        """
+        if ok:
+            self._device_text = text
+            self.video_panel.set_device(f"{text} | connected")
+        else:
+            self._device_text = ""
+            self.video_panel.set_device(text, ok=False)
 
     def _on_segment(self, payload: dict[str, Any]) -> None:
         a, b = payload["a"], payload["b"]
@@ -1123,6 +1150,7 @@ class MainWindow(QWidget):
         self._prev_time = time.monotonic()
         self.btn_start.setText("Stop")
         self.status.setText("running")
+        self.video_panel.set_device("source: connecting ...")
         return True
 
     def _build_word_filter(self) -> Any:
@@ -1187,6 +1215,8 @@ class MainWindow(QWidget):
         self.btn_start.setEnabled(True)
         self.btn_start.setText("Start")
         self.status.setText("stopped")
+        if self._device_text:
+            self.video_panel.set_device(f"{self._device_text} | stopped")
         self.video_panel.set_state("IDLE")
         self._state_shown = "IDLE"
         if self._quit_after_stop:
