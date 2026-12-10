@@ -332,3 +332,30 @@ with a display.
    tested without physically disconnecting). Check (7) of the integration tests
    ("original webcam still works") is **UNVERIFIED** on this machine: Windows reports
    only `['DroidCam Video']`, no second camera exists to select.
+
+## DEMO-019 - An empty env var disables a provider key (2026-12-10)
+
+1. **Problem.** `env_key()` read `os.environ.get(name)` and treated a falsy value as
+   "unset", then fell through to `dotenv_values(.env)`. A process-only override of
+   `GEMINI_API_KEY=''` therefore silently kept using the `.env` key - measured:
+   the override run still reported `source llm:gemini` after a real 58.5 s API call.
+2. **Fix (owner-approved, the only code change in this session).** Presence now wins:
+   `if name in os.environ: return os.environ.get(name) or None`. An explicit `''`
+   disables the key; a genuinely absent variable still falls back to `.env`.
+3. **Verification.** 4 regression tests added in `tests/test_llm.py`
+   (`test_env_key_*`: empty disables, process wins, absent falls back, absent
+   everywhere -> `None`). Full suite **265 passed, 4 skipped** (the 4 skips are
+   `test_camera.py` scene/hardware checks, unrelated - a signer was out of view).
+   Re-run with a real empty string: `source [rule]`, `llm 0 ms`, no API call.
+4. **Testing gotcha worth remembering.** PowerShell's `$env:VAR = ''` **removes** the
+   variable rather than setting an empty one (`present = False` measured), so the
+   first re-run appeared to still use Gemini. The empty string has to be created
+   inside Python (`runs/_diag_cli_empty_key.py`) for the test to mean anything.
+5. **Scope.** `.env` was not opened or edited, and no `app.yaml` *value* changed - the
+   only config edit is the `app.yaml:53` comment (`[VERIFY]` -> VERIFIED). The override
+   is process-only. Anthropic's adapter uses the same `env_key`, so it inherits the fix.
+6. **Still open (not approved this session):** `llm.timeout_s: 5` in `app.yaml` is
+   below measured Gemini latency (44-57 s warm), so default-config runs always fall
+   back to `rule` (measured `llm 10600 ms` = 2 x 5 s timeout); and the venv's editable
+   `.pth` still points at the deleted `F:\BDSL\BDSL Real-Time Demo\src`, so the CLI
+   needs `PYTHONPATH=src` until `pip install -e .` is re-run.

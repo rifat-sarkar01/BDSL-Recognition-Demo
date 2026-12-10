@@ -50,7 +50,7 @@ words:
 llm:
   provider_order: [anthropic, gemini, rule]
   anthropic: {model: claude-haiku-5-5}
-  gemini:    {model: gemini-flash-latest}   # [VERIFY] exact model id when keys are set up
+  gemini:    {model: gemini-flash-latest}   # VERIFIED 2026-12-10: HTTP 200 via .env key
   timeout_s: 5
   retries: 1
   temperature: 0

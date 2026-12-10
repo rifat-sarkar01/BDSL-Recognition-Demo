@@ -33,10 +33,14 @@ CACHE_DIR = REPO_ROOT / "runs" / "llm_cache"
 
 
 def env_key(name: str) -> str | None:
-    """Read one key from the process env or ``.env`` (never logged/printed)."""
-    v = os.environ.get(name)
-    if v:
-        return v
+    """Read one key from the process env or ``.env`` (never logged/printed).
+
+    The process environment wins whenever the variable is **present**, even
+    as ``''``: an explicit empty value disables the key (DEMO-019), which is
+    how a run opts out of a provider without editing ``.env``.
+    """
+    if name in os.environ:
+        return os.environ.get(name) or None
     try:
         from dotenv import dotenv_values
     except ImportError:                      # pragma: no cover - dotenv is a dep

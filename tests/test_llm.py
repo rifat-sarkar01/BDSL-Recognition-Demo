@@ -7,7 +7,8 @@ import json
 import numpy as np
 import pytest
 
-from bdsl_app.llm.base import Cache, Corrector
+from bdsl_app.llm import base as llm_base
+from bdsl_app.llm.base import Cache, Corrector, env_key
 from bdsl_app.llm.prompt import SYSTEM_PROMPT, build_user_message
 from bdsl_app.llm.rule_fallback import rule_correct
 from bdsl_app.llm.validate import bangla_fraction, validate
@@ -214,3 +215,36 @@ def test_corrector_honours_config_order(tmp_path):
 def test_system_prompt_is_the_plan_text():
     assert "Output ONLY a JSON object, no prose, no code fences" in SYSTEM_PROMPT
     assert SYSTEM_PROMPT.startswith("You convert a sequence of recognized")
+
+
+# ---------------------------------------------------------------- DEMO-019 --
+def _fake_env(tmp_path, monkeypatch, value: str = "from-file\n") -> None:
+    """Point env_key at a temp .env so tests never touch the real one."""
+    p = tmp_path / ".env"
+    p.write_text(f"GEMINI_API_KEY={value}", encoding="utf-8")
+    monkeypatch.setattr(llm_base, "ENV_PATH", p)
+
+
+def test_env_key_empty_env_var_disables_key(tmp_path, monkeypatch):
+    """DEMO-019: process env wins even when '' -- no silent .env fallback."""
+    _fake_env(tmp_path, monkeypatch)
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    assert env_key("GEMINI_API_KEY") is None
+
+
+def test_env_key_env_var_wins_over_env_file(tmp_path, monkeypatch):
+    _fake_env(tmp_path, monkeypatch)
+    monkeypatch.setenv("GEMINI_API_KEY", "from-process")
+    assert env_key("GEMINI_API_KEY") == "from-process"
+
+
+def test_env_key_falls_back_to_env_file_when_unset(tmp_path, monkeypatch):
+    _fake_env(tmp_path, monkeypatch, value="from-file\n")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    assert env_key("GEMINI_API_KEY") == "from-file"
+
+
+def test_env_key_absent_everywhere_returns_none(tmp_path, monkeypatch):
+    monkeypatch.setattr(llm_base, "ENV_PATH", tmp_path / "nope.env")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    assert env_key("GEMINI_API_KEY") is None

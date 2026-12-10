@@ -194,6 +194,8 @@ Interpreter: `C:\Users\rifat\AppData\Local\Python\pythoncore-3.14-64\python.exe`
 2. `method_card.md` says `max(width, 1e-6)`; code replaces with `1.0` — doc fix needed.
 3. Extraction worker default: code 6 vs docs 8.
 4. `vocab_health_domain.csv` missing; §8 markdown table is the only source.
-5. Gemini exact model id (`gemini-flash-latest` placeholder) — at M4 when keys exist.
+5. Gemini exact model id (`gemini-flash-latest` placeholder) — **resolved 2026-12-10**:
+   HTTP 200 with the `.env` key through the project's own `GeminiAdapter` (reply `Hello.`);
+   `configs/app.yaml` comment updated. Model latency is a separate open item — see DEMO-019 §6.
 6. `Segment` pad value/mask in plan §5 — resolved here as 0.0 + `lengths` mask (§6 above);
    keep as resolved unless M2 parity says otherwise.
